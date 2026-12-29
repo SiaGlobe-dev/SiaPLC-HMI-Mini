@@ -18,11 +18,12 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            // Та же тема и та же шапка, что в SiaPLC-FBD-Mini: цвета — из общих
-            // web/themes/*.json, панель окна — собственный ChromeWindow FBD.
+            // Штатная оболочка, темы, шрифты и настройки — SiaGlobe.UI.Kit.
+            // Пресеты прикладного холста остаются данными в web/color-presets.
             UiSettingsStore.Load(AppContext.BaseDirectory);
-            ThemeManager.Initialize(Path.Combine(AppContext.BaseDirectory, "web", "themes"));
-            ThemeManager.Apply(AppConfig.ReadTheme(AppContext.BaseDirectory));
+            ThemeManager.Initialize(Path.Combine(AppContext.BaseDirectory, "web", "color-presets"));
+            string kitMode = BuildInfo.Full.Contains('+') ? BuildInfo.Full[(BuildInfo.Full.IndexOf('+') + 1)..] : "release";
+            KitUi.Initialize(AppConfig.ProgramId, AppConfig.Version, kitMode);
             desktop.MainWindow = new MainWindow();
         }
 

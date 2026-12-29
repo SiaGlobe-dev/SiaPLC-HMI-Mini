@@ -45,7 +45,7 @@ function siaWidgetJsonFetch() {
     if (marker) marker.style.left = p + "%";
     if (minLabel) minLabel.textContent = fmt(mn, 0);
     if (maxLabel) maxLabel.textContent = fmt(mx, 0);
-    if (zones) zones.style.background = "linear-gradient(90deg, #22c55e 0%, #22c55e " + warnP + "%, #eab308 " + warnP + "%, #eab308 " + alarmP + "%, #ef4444 " + alarmP + "%, #ef4444 100%)";
+    if (zones) zones.style.background = "linear-gradient(90deg, var(--sia-ok, #22c55e) 0%, var(--sia-ok, #22c55e) " + warnP + "%, var(--sia-warn, #eab308) " + warnP + "%, var(--sia-warn, #eab308) " + alarmP + "%, var(--sia-bad, #ef4444) " + alarmP + "%, var(--sia-bad, #ef4444) 100%)";
   }
   function run() {
     var demo = { title: "Температура", value: 45, unit: "°C", min: 0, max: 100, decimals: 0, warn: 70, alarm: 90 };

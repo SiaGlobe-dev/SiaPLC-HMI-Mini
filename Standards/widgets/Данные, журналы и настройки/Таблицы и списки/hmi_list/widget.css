@@ -54,7 +54,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   gap: 5px;
   padding-right: 2px;
   scrollbar-width: thin;
-  scrollbar-color: #2b3e5f transparent;
+  scrollbar-color: var(--sia-border, #2b3e5f) transparent;
 }
 
 .empty {
@@ -74,7 +74,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   text-align: left;
   font: inherit;
   color: var(--sia-text, #e8f0ff);
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 9px;
   cursor: pointer;
@@ -82,8 +82,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .preset:hover { border-color: var(--sia-accent, #38bdf8); }
 .preset.active {
   border-color: var(--sia-accent, #38bdf8);
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, .35);
-  background: rgba(56, 189, 248, .1);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sia-accent, #38bdf8) 35%, transparent);
+  background: color-mix(in srgb, var(--sia-accent, #38bdf8) 10%, transparent);
 }
 .preset:disabled { opacity: .55; cursor: not-allowed; }
 
@@ -93,8 +93,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: rgba(56, 189, 248, .14);
-  border: 1px solid rgba(56, 189, 248, .3);
+  background: color-mix(in srgb, var(--sia-accent, #38bdf8) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sia-accent, #38bdf8) 30%, transparent);
   color: var(--sia-accent, #38bdf8);
   font-family: Consolas, monospace;
   font-size: 12px;
@@ -122,7 +122,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   color: var(--sia-accent, #38bdf8);
   white-space: nowrap;
 }
-.preset.active .action { color: #6ee7b7; }
+.preset.active .action { color: var(--sia-ok, #6ee7b7); }
 
 /* ─────────────── редактирование программ ─────────────── */
 
@@ -131,8 +131,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   margin-left: auto;
   padding: 3px 9px;
   border-radius: 7px;
-  border: 1px solid rgba(56, 189, 248, .42);
-  background: rgba(56, 189, 248, .12);
+  border: 1px solid color-mix(in srgb, var(--sia-accent, #38bdf8) 42%, transparent);
+  background: color-mix(in srgb, var(--sia-accent, #38bdf8) 12%, transparent);
   color: var(--sia-accent, #38bdf8);
   font: inherit;
   font-size: 10px;
@@ -140,7 +140,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   white-space: nowrap;
   cursor: pointer;
 }
-.edit-btn:hover { background: rgba(56, 189, 248, .22); }
+.edit-btn:hover { background: color-mix(in srgb, var(--sia-accent, #38bdf8) 22%, transparent); }
 .edit-btn:disabled { opacity: .45; cursor: not-allowed; }
 
 .notice {
@@ -148,7 +148,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 0 2px;
   font-size: 10px;
   line-height: 1.3;
-  color: #fbbf24;
+  color: var(--sia-warn, #fbbf24);
   overflow-wrap: anywhere;
 }
 
@@ -170,7 +170,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 6px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 9px;
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
 }
 
 .edit-row .no {
@@ -187,7 +187,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 4px 6px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 6px;
-  background: rgba(7, 11, 20, .65);
+  background: var(--sia-card, rgba(7, 11, 20, .65));
   color: var(--sia-text, #e8f0ff);
   font: inherit;
   font-size: 11px;
@@ -199,16 +199,16 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   grid-area: del;
   align-self: stretch;
   width: 26px;
-  border: 1px solid rgba(251, 113, 133, .38);
+  border: 1px solid color-mix(in srgb, var(--sia-bad, #fb7185) 38%, transparent);
   border-radius: 7px;
-  background: rgba(251, 113, 133, .1);
-  color: #fb7185;
+  background: color-mix(in srgb, var(--sia-bad, #fb7185) 10%, transparent);
+  color: var(--sia-bad, #fb7185);
   font: inherit;
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
 }
-.edit-row .del:hover { background: rgba(251, 113, 133, .22); }
+.edit-row .del:hover { background: color-mix(in srgb, var(--sia-bad, #fb7185) 22%, transparent); }
 
 .edit-fields {
   grid-area: fields;
@@ -232,7 +232,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 3px 4px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 6px;
-  background: rgba(7, 11, 20, .65);
+  background: var(--sia-card, rgba(7, 11, 20, .65));
   color: var(--sia-text, #e8f0ff);
   font: inherit;
   font-size: 11px;
@@ -262,9 +262,9 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   flex-wrap: wrap;
   gap: 4px 6px;
   padding: 4px 5px;
-  border: 1px solid rgba(56, 189, 248, .16);
+  border: 1px solid color-mix(in srgb, var(--sia-accent, #38bdf8) 16%, transparent);
   border-radius: 7px;
-  background: rgba(8, 18, 36, .35);
+  background: var(--sia-card, rgba(8, 18, 36, .35));
 }
 
 .step-row .s-type {
@@ -273,7 +273,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 3px 4px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 6px;
-  background: var(--sia-panel, #0d1a2e);
+  background: var(--sia-panel, var(--panel-alt, #0d1a2e));
   color: var(--sia-text, #dbeafe);
   font-size: 9.5px;
 }
@@ -284,19 +284,19 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   width: 22px;
   height: 22px;
   margin-left: auto;
-  border: 1px solid rgba(251, 113, 133, .38);
+  border: 1px solid color-mix(in srgb, var(--sia-bad, #fb7185) 38%, transparent);
   border-radius: 6px;
-  background: rgba(76, 8, 22, .28);
-  color: #fda4af;
+  background: color-mix(in srgb, var(--sia-bad, #4c0816) 22%, transparent);
+  color: var(--sia-bad, #fda4af);
   cursor: pointer;
 }
 
-.step-del:hover { background: rgba(251, 113, 133, .22); }
+.step-del:hover { background: color-mix(in srgb, var(--sia-bad, #fb7185) 22%, transparent); }
 
 .add-step {
   align-self: flex-start;
   padding: 3px 8px;
-  border: 1px dashed rgba(56, 189, 248, .42);
+  border: 1px dashed color-mix(in srgb, var(--sia-accent, #38bdf8) 42%, transparent);
   border-radius: 6px;
   background: transparent;
   color: var(--sia-accent, #38bdf8);
@@ -304,7 +304,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   cursor: pointer;
 }
 
-.add-step:hover { background: rgba(56, 189, 248, .10); }
+.add-step:hover { background: color-mix(in srgb, var(--sia-accent, #38bdf8) 10%, transparent); }
 
 
 .edit-foot {
@@ -320,7 +320,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 4px 9px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 7px;
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   color: var(--sia-text, #e8f0ff);
   font: inherit;
   font-size: 10px;
@@ -331,8 +331,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .btn.small.ghost { color: var(--sia-muted, #8fa3c8); }
 .btn.small.primary {
   border-color: transparent;
-  background: linear-gradient(180deg, #7dd3fc, #38bdf8);
-  color: #041420;
+  background: var(--aud-primary-bg, linear-gradient(180deg, #7dd3fc, #38bdf8));
+  color: var(--aud-primary-fg, #041420);
   font-weight: 800;
 }
 .btn.small:disabled { opacity: .5; cursor: not-allowed; }
@@ -352,7 +352,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   padding: 3px 8px;
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 8px;
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   color: var(--sia-text, #e8f0ff);
   font: inherit;
   font-size: 11px;
@@ -363,7 +363,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .filter {
   appearance: none;
   border: 1px solid var(--sia-border, #1e2f4d);
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   color: var(--sia-muted, #8fa3c8);
   border-radius: 999px;
   padding: 2px 7px;
@@ -373,8 +373,8 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 }
 .filter:hover { border-color: var(--sia-accent, #38bdf8); color: var(--sia-text, #e8f0ff); }
 .filter.active {
-  background: linear-gradient(180deg, #7dd3fc, #38bdf8);
-  color: #041420;
+  background: var(--aud-primary-bg, linear-gradient(180deg, #7dd3fc, #38bdf8));
+  color: var(--aud-primary-fg, #041420);
   border-color: transparent;
   font-weight: 700;
 }
@@ -384,7 +384,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   grid-template-columns: 62px 1fr;
   gap: 8px;
   padding: 5px 7px;
-  border-bottom: 1px solid rgba(34, 49, 77, .55);
+  border-bottom: 1px solid color-mix(in srgb, var(--sia-border, #22314d) 55%, transparent);
   font-size: 11px;
   line-height: 1.3;
 }
@@ -395,6 +395,6 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   color: var(--sia-muted, #8fa3c8);
 }
 .row .text { color: var(--sia-text, #e8f0ff); overflow-wrap: anywhere; }
-.row.tone-warn .text { color: #fbbf24; }
-.row.tone-bad .text { color: #fb7185; }
-.row.tone-ok .text { color: #6ee7b7; }
+.row.tone-warn .text { color: var(--sia-warn, #fbbf24); }
+.row.tone-bad .text { color: var(--sia-bad, #fb7185); }
+.row.tone-ok .text { color: var(--sia-ok, #6ee7b7); }

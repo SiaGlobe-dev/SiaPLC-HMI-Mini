@@ -2,11 +2,11 @@
 :root {
   color-scheme: normal;
   --tu-accent: #34d399;
-  --tu-text: #e8f0ff;
-  --tu-muted: #9fb0d0;
-  --tu-card: rgba(16, 26, 43, .82);
-  --tu-border: rgba(148, 163, 184, .24);
-  --tu-off: #334155;
+  --tu-text: var(--sia-text, #e8f0ff);
+  --tu-muted: var(--sia-muted, #9fb0d0);
+  --tu-card: var(--sia-card, rgba(16, 26, 43, .82));
+  --tu-border: var(--sia-border, rgba(148, 163, 184, .24));
+  --tu-off: var(--sia-track, #334155);
   --tu-knob: #ffffff;
 }
 html, body {
@@ -35,11 +35,12 @@ body.sia-wait .tu { visibility: hidden; }
   color: var(--tu-text);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--aud-radius, 14px);
 }
 .tu--card {
   background: var(--tu-card);
   border-color: var(--tu-border);
+  box-shadow: var(--aud-shadow, none);
 }
 .tu--light {
   --tu-text: #162033;
@@ -47,6 +48,14 @@ body.sia-wait .tu { visibility: hidden; }
   --tu-card: rgba(255, 255, 255, .9);
   --tu-border: rgba(100, 116, 139, .28);
   --tu-off: #cbd5e1;
+  --tu-knob: #ffffff;
+}
+html[data-hmi-audience] .tu--light {
+  --tu-text: var(--sia-text, #162033);
+  --tu-muted: var(--sia-muted, #526174);
+  --tu-card: var(--sia-card, #ffffff);
+  --tu-border: var(--sia-border, rgba(100, 116, 139, .28));
+  --tu-off: var(--sia-track, #cbd5e1);
   --tu-knob: #ffffff;
 }
 .tu--light.tu--card {
@@ -113,7 +122,7 @@ body.sia-wait .tu { visibility: hidden; }
   height: 24px;
   border-radius: 999px;
   background: var(--tu-off);
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid var(--tu-border, rgba(255, 255, 255, .1));
 }
 .tu--light .tu-track { border-color: rgba(15, 23, 42, .08); }
 .tu-knob {
@@ -130,7 +139,7 @@ body.sia-wait .tu { visibility: hidden; }
 .tu--animate .tu-knob { transition: transform .16s ease; }
 .tu-row[aria-checked="true"] .tu-track { background: var(--tu-accent); border-color: transparent; }
 .tu-row[aria-checked="true"] .tu-knob { transform: translateX(20px); }
-.tu-row:hover:not(:disabled) .tu-track { box-shadow: 0 0 0 3px rgba(52, 211, 153, .16); }
+.tu-row:hover:not(:disabled) .tu-track { box-shadow: 0 0 0 3px rgba(52, 211, 153, .16); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tu-accent, #34d399) 20%, transparent); }
 .tu--light .tu-row:hover:not(:disabled) .tu-track { box-shadow: 0 0 0 3px rgba(15, 23, 42, .08); }
 .tu-label {
   flex: 1 1 auto;

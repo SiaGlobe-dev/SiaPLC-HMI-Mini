@@ -50,8 +50,10 @@
     var card = document.getElementById("card");
     if (!card) return;
     var r = resolve(p, state.live, state.hasScene);
-    var color = p.color != null && String(p.color) !== "" ? String(p.color) : DEFAULTS.color;
-    card.style.setProperty("--c", color);
+    var color = p.color != null && String(p.color) !== "" ? String(p.color).trim() : DEFAULTS.color;
+    // Цвет по умолчанию берём из темы (--sia-bad); пользовательский цвет оставляем как задан.
+    if (color.toLowerCase() === DEFAULTS.color) card.style.removeProperty("--c");
+    else card.style.setProperty("--c", color);
     card.setAttribute("data-state", !r.known ? "unknown" : (r.on ? "on" : "off"));
 
     var title = document.getElementById("title");

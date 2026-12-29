@@ -14,9 +14,10 @@ body { font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
   overflow-y: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: rgba(15, 26, 44, 0.72);
-  border: 1px solid #22314d;
-  border-radius: 10px;
+  background: var(--sia-panel, var(--panel-alt, rgba(15, 26, 44, 0.72)));
+  border: 1px solid var(--sia-border, #22314d);
+  border-radius: var(--aud-radius-sm, 10px);
+  box-shadow: var(--aud-shadow, none);
 }
 .tab-menu::-webkit-scrollbar { display: none; }
 
@@ -25,10 +26,10 @@ body { font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
   min-height: 28px;
   height: calc(100% - 2px);
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--aud-radius-sm, 8px);
   border: 1px solid transparent;
   background: transparent;
-  color: #93a5c4;
+  color: var(--sia-muted, #93a5c4);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -36,12 +37,19 @@ body { font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.tab-menu button:hover { color: #e6eefc; background: rgba(34, 49, 77, 0.45); }
+.tab-menu button:hover {
+  color: var(--sia-text, #e6eefc);
+  background: rgba(34, 49, 77, 0.45);
+  background: color-mix(in srgb, var(--sia-accent, #38bdf8) 14%, transparent);
+}
+.tab-menu button:focus-visible { outline: 2px solid var(--sia-accent, #38bdf8); outline-offset: 1px; }
 .tab-menu button.active {
   color: #041420;
   background: linear-gradient(180deg, #7dd3fc, #38bdf8);
+  background: var(--sia-accent, linear-gradient(180deg, #7dd3fc, #38bdf8));
   border-color: transparent;
   box-shadow: 0 2px 10px rgba(56, 189, 248, 0.22);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--sia-accent, #38bdf8) 28%, transparent);
 }
 
 /* Компактнее на очень узкой ширине (контейнер смартфона) */

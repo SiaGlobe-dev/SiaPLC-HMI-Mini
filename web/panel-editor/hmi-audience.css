@@ -485,6 +485,72 @@ html[data-hmi-audience] .settings-save {
   background: var(--aud-primary-bg); border-color: var(--aud-primary-border); color: var(--aud-primary-fg);
 }
 
+/* Приборы давления и цифровые табло: не оставляем тёмные острова в светлых темах. */
+html[data-hmi-audience] .arcc,
+html[data-hmi-audience] .pgw {
+  background: linear-gradient(180deg, var(--sia-card), var(--sia-panel)) !important;
+  border-color: var(--sia-border) !important;
+  border-radius: var(--aud-radius) !important;
+  box-shadow: var(--aud-shadow) !important;
+}
+html[data-hmi-audience] .arcc .ahead,
+html[data-hmi-audience] .pgw .mhead { color: var(--sia-muted) !important; }
+html[data-hmi-audience] .arcc .ahead .amod,
+html[data-hmi-audience] .pgw .mhead .mmod { color: var(--sia-accent) !important; }
+html[data-hmi-audience] .arcc .atrack { stroke: var(--sia-track) !important; }
+html[data-hmi-audience] .arcc .atick { stroke: var(--sia-border) !important; }
+html[data-hmi-audience] .arcc .atickM { stroke: var(--sia-muted) !important; }
+html[data-hmi-audience] .arcc .anum { fill: var(--sia-muted) !important; }
+html[data-hmi-audience] .arcc .acap { fill: var(--sia-card) !important; stroke: var(--sia-border) !important; }
+html[data-hmi-audience] .arcc .aval .u,
+html[data-hmi-audience] .arcc .dlab,
+html[data-hmi-audience] .pgw .mval .u,
+html[data-hmi-audience] .pgw .dlab { color: var(--sia-muted) !important; }
+html[data-hmi-audience] .pgw .mbezel { stroke: var(--sia-border) !important; }
+html[data-hmi-audience] .pgw .mface { stroke: var(--sia-muted) !important; }
+
+html[data-hmi-audience] .ledw {
+  background: linear-gradient(180deg, var(--sia-card), var(--sia-panel)) !important;
+  border-color: var(--sia-border) !important;
+  border-radius: var(--aud-radius) !important;
+  box-shadow: var(--aud-shadow) !important;
+}
+html[data-hmi-audience] .ledw .led-title { color: var(--sia-muted) !important; }
+html[data-hmi-audience] .ledw .led-disp {
+  background: var(--sia-panel) !important;
+  border-color: var(--sia-border) !important;
+  border-radius: var(--aud-radius-sm) !important;
+}
+html[data-hmi-audience] .ledw .pseg-bar { background: color-mix(in srgb, var(--sia-text) 16%, transparent) !important; opacity: 1 !important; }
+html[data-hmi-audience] .ledw .pseg-bar.on { background: var(--sia-bad) !important; box-shadow: 0 0 6px color-mix(in srgb, var(--sia-bad) 45%, transparent) !important; }
+html[data-hmi-audience] .ledw .pseg-dotcell::after { background: color-mix(in srgb, var(--sia-text) 16%, transparent) !important; }
+html[data-hmi-audience] .ledw .pseg-dotcell.lit::after { background: var(--sia-bad) !important; box-shadow: 0 0 6px color-mix(in srgb, var(--sia-bad) 45%, transparent) !important; }
+html[data-hmi-audience] .ledw .led-unit { color: var(--sia-bad) !important; }
+html[data-hmi-audience] .ledw .led-st { border-radius: var(--aud-radius-sm) !important; }
+html[data-hmi-audience] .ledw .led-st.ok { color: var(--sia-ok) !important; background: var(--sia-ok-soft) !important; border-color: var(--sia-border) !important; }
+html[data-hmi-audience] .ledw .led-st.wrn { color: var(--sia-warn) !important; background: var(--sia-heat-soft) !important; border-color: var(--sia-border) !important; }
+html[data-hmi-audience] .ledw .led-st.alm { color: var(--sia-bad) !important; background: var(--sia-heat-soft) !important; border-color: var(--sia-bad) !important; }
+html[data-hmi-audience] .ledw .led-barg { background: var(--sia-panel) !important; border-color: var(--sia-border) !important; }
+html[data-hmi-audience] .ledw .led-barg i { background: color-mix(in srgb, var(--sia-text) 16%, transparent) !important; }
+html[data-hmi-audience] .ledw .led-barg i.on.g { background: var(--sia-ok) !important; }
+html[data-hmi-audience] .ledw .led-barg i.on.y { background: var(--sia-warn) !important; }
+html[data-hmi-audience] .ledw .led-barg i.on.r { background: var(--sia-bad) !important; }
+html[data-hmi-audience] .ledw .led-foot { color: var(--sia-muted) !important; }
+html[data-hmi-audience] .ledw .led-foot .lf-lo { color: var(--sia-accent) !important; }
+html[data-hmi-audience] .ledw .led-foot .lf-hi { color: var(--sia-warn) !important; }
+
+html[data-hmi-audience] .seg-wrap { --seg-color: var(--sia-accent) !important; }
+html[data-hmi-audience] .seg-wrap .seg-display {
+  background: var(--sia-panel) !important;
+  border-color: var(--sia-border) !important;
+  border-radius: var(--aud-radius-sm) !important;
+}
+html[data-hmi-audience] .seg-wrap .seg-bar { background: color-mix(in srgb, var(--sia-text) 16%, transparent) !important; opacity: 1 !important; }
+html[data-hmi-audience] .seg-wrap .seg-bar.on { background: var(--seg-color) !important; box-shadow: 0 0 5px color-mix(in srgb, var(--seg-color) 40%, transparent) !important; }
+html[data-hmi-audience] .seg-wrap .seg-colon::before,
+html[data-hmi-audience] .seg-wrap .seg-colon::after { background: var(--seg-color) !important; box-shadow: 0 0 5px color-mix(in srgb, var(--seg-color) 40%, transparent) !important; }
+html[data-hmi-audience] .seg-wrap .seg-dot::after { background: var(--seg-color) !important; }
+
 /* Узкая карточка: длинная учебная фраза переносится, а не обрезается краем. */
 @media (max-width: 420px) {
   html[data-hmi-audience] .info-card #value {

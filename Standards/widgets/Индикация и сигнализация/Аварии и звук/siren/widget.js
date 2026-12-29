@@ -42,7 +42,8 @@
     var card = document.getElementById("card");
     if (!card) return;
     var r = resolve(p, state.live, state.hasScene);
-    var color = p.color != null && String(p.color) !== "" ? String(p.color) : DEFAULTS.color;
+    var rawColor = p.color != null && String(p.color) !== "" ? String(p.color) : DEFAULTS.color;
+    var color = rawColor === "#f59e0b" ? "var(--sia-warn, #f59e0b)" : rawColor;
     card.style.setProperty("--c", color);
     card.setAttribute("data-state", !r.known ? "unknown" : (r.on ? "on" : "off"));
     var title = document.getElementById("title");

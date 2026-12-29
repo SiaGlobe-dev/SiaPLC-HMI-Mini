@@ -32,11 +32,11 @@ function siaWidgetJsonFetch() {
     if (title) title.textContent = demo.title || "Лампа";
     if (state) state.textContent = on ? (demo.onLabel || "ВКЛ") : (demo.offLabel || "ВЫКЛ");
     if (dot) {
-      var color = on ? (demo.colorOn || "#34d399") : (demo.colorOff || "#334155");
-      dot.style.background = color;
-      dot.style.boxShadow = on
-        ? "0 0 0 3px rgba(255,255,255,0.08), 0 0 14px " + color
-        : "inset 0 0 0 2px rgba(255,255,255,0.06)";
+      var color = on ? (demo.colorOn || "var(--sia-ok, #34d399)") : (demo.colorOff || "var(--sia-muted, #334155)");
+      // Default colors follow the page theme; a custom color from settings is kept as is.
+      if (color === "#34d399") color = "var(--sia-ok, #34d399)";
+      if (color === "#334155") color = "var(--sia-muted, #334155)";
+      dot.style.setProperty("--dot-color", color);
     }
   }
 

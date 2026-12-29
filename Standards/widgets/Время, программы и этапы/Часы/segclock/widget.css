@@ -7,7 +7,7 @@ html, body {
 }
 
 body {
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -26,7 +26,7 @@ body.no-background { background: transparent; }
   overflow: hidden;
   background: var(--sia-card, #101a2b);
   border: 1px solid var(--sia-border, #1e2f4d);
-  border-radius: 12px;
+  border-radius: var(--aud-radius, 12px);
 }
 
 .segclock-card.no-card {
@@ -40,7 +40,7 @@ body.no-background { background: transparent; }
 .segclock-title {
   flex: 0 0 auto;
   max-width: 100%;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -63,7 +63,7 @@ body.no-background { background: transparent; }
 .segclock-card.is-waiting .segclock-title { opacity: 0.75; }
 
 .seg-empty {
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
   font-size: 18px;
   font-weight: 700;
 }
@@ -86,9 +86,9 @@ body.no-background { background: transparent; }
   max-width: 100%;
   gap: calc(var(--seg-w, 46px) * .20);
   padding: 5px 8px;
-  background: #0b1220;
-  border: 1px solid #2b3d61;
-  border-radius: 10px;
+  background: var(--sia-panel, #0b1220);
+  border: 1px solid var(--sia-border, #2b3d61);
+  border-radius: var(--aud-radius-sm, 10px);
   vertical-align: bottom;
 }
 
@@ -102,7 +102,7 @@ body.no-background { background: transparent; }
 
 .seg-bar {
   position: absolute;
-  background: #232c44;
+  background: color-mix(in srgb, var(--sia-muted, #232c44) 28%, var(--sia-track, #232c44));
   opacity: 0.55;
   transition: background 80ms linear, opacity 80ms linear;
 }

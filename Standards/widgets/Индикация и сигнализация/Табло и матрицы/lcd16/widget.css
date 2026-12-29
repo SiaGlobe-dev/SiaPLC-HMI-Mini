@@ -7,7 +7,7 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
   container-type: size;
 }
@@ -19,8 +19,8 @@ body {
   height: 100%;
   padding: 8px 10px;
   border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -35,7 +35,7 @@ body {
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #8fa3cc;
+  color: var(--sia-muted, #8fa3cc);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -43,6 +43,7 @@ body {
 
 .lcd-title[hidden] { display: none; }
 
+/* Физический LCD-экран остаётся тёмным в любой теме; оформляется только рамка. */
 .lcd-screen {
   flex: 1 1 auto;
   min-width: 0;
@@ -76,9 +77,4 @@ body {
 .lcd-card[data-state="unknown"] .lcd-row {
   color: #5f8068;
   text-shadow: none;
-}
-
-@media (prefers-color-scheme: light) {
-  .lcd-card { background: #ffffff; border-color: #cbd5e1; }
-  .lcd-title { color: #475569; }
 }

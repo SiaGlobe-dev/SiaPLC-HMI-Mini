@@ -1,18 +1,7 @@
 /* MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT */
-:root {
-  --bg: #0b1220;
-  --panel: #0e1626;
-  --line: #24344d;
-  --text: #e6edf7;
-  --muted: #93a4bd;
-  --accent: #22d3ee;
-  --danger: #f87171;
-  --ok: #34d399;
-}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: transparent; }
-body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--text); }
+body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--sia-text, #e6edf7); }
 
 .jv {
   display: flex;
@@ -20,25 +9,25 @@ body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--text); }
   gap: 8px;
   height: 100%;
   padding: 10px 12px;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: var(--sia-panel, var(--panel-alt, #0e1626));
+  border: 1px solid var(--sia-border, #24344d);
   border-radius: 12px;
 }
 
 .jv-head { display: flex; align-items: center; gap: 10px; }
-.jv-title { font-weight: 700; font-size: 14px; }
+.jv-title { font-weight: 700; font-size: 14px; color: var(--sia-text, #e6edf7); }
 .jv-refresh {
   margin-left: auto;
   font: inherit;
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 8px;
-  border: 1px solid var(--line);
-  background: #131f33;
-  color: var(--text);
+  border: 1px solid var(--sia-border, #24344d);
+  background: var(--sia-card, var(--panel-alt, #131f33));
+  color: var(--sia-text, #e6edf7);
   cursor: pointer;
 }
-.jv-refresh:hover { border-color: #355273; }
+.jv-refresh:hover { border-color: var(--sia-accent, #355273); }
 
 .jv-files { display: flex; flex-wrap: wrap; gap: 6px; }
 .jv-file {
@@ -46,15 +35,15 @@ body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--text); }
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--sia-border, #24344d);
   background: transparent;
-  color: var(--text);
+  color: var(--sia-text, #e6edf7);
   cursor: pointer;
 }
-.jv-file.on { background: var(--accent); border-color: transparent; color: #04222b; font-weight: 700; }
+.jv-file.on { background: var(--sia-accent, #22d3ee); border-color: transparent; color: #04222b; font-weight: 700; }
 
-.jv-meta { color: var(--muted); font-size: 11.5px; word-break: break-all; }
-.jv-meta.bad { color: var(--danger); }
+.jv-meta { color: var(--sia-muted, #93a4bd); font-size: 11.5px; word-break: break-all; }
+.jv-meta.bad { color: var(--sia-bad, #f87171); }
 
 .jv-text {
   flex: 1 1 auto;
@@ -62,13 +51,14 @@ body { font: 13px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--text); }
   min-height: 0;
   overflow: auto;
   padding: 8px 10px;
-  background: #0a1322;
-  border: 1px solid var(--line);
+  background: var(--sia-panel, var(--panel-alt, #0a1322));
+  border: 1px solid var(--sia-border, #24344d);
   border-radius: 8px;
-  color: #cfe3ff;
+  color: var(--sia-text, #cfe3ff);
   font: 11.5px/1.45 Consolas, "Cascadia Mono", monospace;
   white-space: pre;
 }
+.jv-text.bad { color: var(--sia-bad, #f87171); }
 
-.jv-empty { color: var(--muted); font-size: 12px; }
-.jv-bad { color: var(--danger); font-size: 12px; }
+.jv-empty { color: var(--sia-muted, #93a4bd); font-size: 12px; }
+.jv-bad { color: var(--sia-bad, #f87171); font-size: 12px; }

@@ -10,12 +10,14 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .hint { font-size: 10.5px; color: var(--sia-muted, #8fa3c8); }
 .grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 6px; }
 .mode-btn { min-width: 0; padding: 10px 8px; border-radius: 10px; cursor: pointer;
-  border: 1px solid #2c3e5e; background: linear-gradient(180deg, #13233a, #0d192b);
-  color: #dbe7fb; font: inherit; font-size: 13.5px; font-weight: 650; line-height: 1.2;
+  border: 1px solid var(--sia-border, #2c3e5e);
+  background: var(--sia-panel, var(--panel-alt, linear-gradient(180deg, #13233a, #0d192b)));
+  color: var(--sia-text, #dbe7fb); font: inherit; font-size: 13.5px; font-weight: 650; line-height: 1.2;
   overflow-wrap: anywhere; transition: background .15s, border-color .15s; }
-.mode-btn:hover { border-color: #3d5a86; }
-.mode-btn.active { background: linear-gradient(180deg, #2563eb, #1d4ed8);
-  border-color: rgba(96, 165, 250, .75); color: #fff; }
+.mode-btn:hover { border-color: var(--sia-accent, #3d5a86); }
+.mode-btn.active { background: var(--sia-accent, linear-gradient(180deg, #2563eb, #1d4ed8));
+  border-color: var(--sia-accent, rgba(96, 165, 250, .75)); color: #fff; }
+html[data-hmi-audience] .mode-btn.active { color: #06121f; }
 
 /* Плитка программы: название + строка параметров + цветовой индикатор. */
 .mode-btn.rich {

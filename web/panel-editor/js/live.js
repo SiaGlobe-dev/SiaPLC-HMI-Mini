@@ -111,10 +111,30 @@ function formValues(w) {
 /** Согласованный снимок живых данных и параметров панели для виджета. */
 function sceneFor(w) {
   const live = state || {};
+  const props = w.props || {};
+  const liveValues = Object.assign({}, live.values || {});
+  // Универсальные виджеты читают несколько ключей из scene.liveValues.
+  // В демо-режиме часть ключей может ещё не прийти от бэкенда (например,
+  // настройки часов приходят вложенным settings.clock). До первого клика
+  // показываем штатное значение из параметров виджета, иначе он остаётся
+  // серым disabled. После команды настоящее значение появится в state.values.
+  if (w.type === "toggle-universal" && Array.isArray(props.items)) {
+    props.items.forEach((item) => {
+      const key = item && item.key != null ? String(item.key) : "";
+      if (key && !Object.prototype.hasOwnProperty.call(liveValues, key) && item.value !== undefined) {
+        liveValues[key] = item.value;
+      }
+    });
+  } else if (w.type === "slider" || w.type === "select" || w.type === "number_field") {
+    const bindKey = String(props.bind || props.targetKey || props.name || "");
+    if (bindKey && !Object.prototype.hasOwnProperty.call(liveValues, bindKey) && props.value !== undefined) {
+      liveValues[bindKey] = props.value;
+    }
+  }
   return {
-    values: Object.assign({}, w.props || {}, live.values || {}),
+    values: Object.assign({}, props, live.values || {}),
     // Чистая карта живых значений: по ней items[].key читаются без коллизии с props.
-    liveValues: Object.assign({}, live.values || {}),
+    liveValues: liveValues,
     log: live.log || [],
     presets: live.presets || (ui && ui.presets && ui.presets.items) || [],
     queue: live.queue || [],
@@ -174,7 +194,12 @@ function liveProps(w) {
 
   if (!bind) return p;
 
-  const value = val(bind);
+  let value = val(bind);
+  // До первого ответа демо-бэкенда разрешаем штатное значение параметра;
+  // это включает контрол в live-режиме, не подменяя уже пришедшее состояние.
+  if (value === undefined && (w.type === "slider" || w.type === "select" || w.type === "number_field")) {
+    value = p.value;
+  }
   // Значение привязки отдаём и под собственным ключом: так его читают
   // виджеты, у которых нет поля value (например, часы).
   p[bind] = value;

@@ -56,7 +56,7 @@ function siaWidgetJsonFetch() {
     var dv=ov.querySelector(".dv"), uv=ov.querySelector(".u");
     var nums = s.querySelectorAll(".anum");
 
-    function zoneColor(v,warn,alarm){return (v>=alarm)?"#ef4444":(v>=warn)?"#eab308":"#22c55e";}
+    function zoneColor(v,warn,alarm){return (v>=alarm)?"var(--sia-bad, #ef4444)":(v>=warn)?"var(--sia-warn, #eab308)":"var(--sia-ok, #22c55e)";}
     function update(cfg){
       var vmin=num(cfg.min,0), vmax=num(cfg.max,10); if(vmax<=vmin) vmax=vmin+1;
       var warn=num(cfg.warn, vmin+(vmax-vmin)*0.6), alarm=num(cfg.alarm, vmin+(vmax-vmin)*0.82);

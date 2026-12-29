@@ -192,7 +192,10 @@ function siaWidgetJsonFetch() {
     rootEl.classList.toggle("tu--light", appearance === "light");
     rootEl.classList.toggle("tu--dark", appearance !== "light");
     rootEl.classList.toggle("tu--card", !!cfg.background);
-    rootEl.style.setProperty("--tu-accent", cfg.colorOn);
+    // Штатный зелёный «вкл» следует --sia-ok выбранной темы; свой цвет оператора ставим как есть.
+    var accent = cfg.colorOn;
+    if (!accent || /^#34d399$/i.test(String(accent).trim())) accent = "var(--sia-ok, #34d399)";
+    rootEl.style.setProperty("--tu-accent", accent);
     if (cfg.colorOff && cfg.colorOff.toLowerCase() !== "auto") {
       rootEl.style.setProperty("--tu-off", cfg.colorOff);
     } else {

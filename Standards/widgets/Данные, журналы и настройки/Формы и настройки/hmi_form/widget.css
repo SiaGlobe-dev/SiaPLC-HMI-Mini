@@ -14,7 +14,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 12px;
   scrollbar-width: thin;
-  scrollbar-color: #2b3e5f transparent;
+  scrollbar-color: var(--sia-border, #2b3e5f) transparent;
 }
 
 .head {
@@ -34,7 +34,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .hint { font-size: 10.5px; color: var(--sia-muted, #8fa3c8); line-height: 1.3; }
 
 .card {
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 10px;
   padding: 8px;
@@ -68,9 +68,9 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  background: #172640;
+  background: var(--sia-card, #172640);
   color: var(--sia-text, #e8f0ff);
-  border: 1px solid #29416b;
+  border: 1px solid var(--sia-border, #29416b);
   border-radius: 7px;
   padding: 5px 7px;
   font: inherit;
@@ -88,9 +88,9 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 }
 .btn {
   appearance: none;
-  border: 1px solid #29416b;
+  border: 1px solid var(--sia-border, #29416b);
   border-radius: 7px;
-  background: #172640;
+  background: var(--sia-card, #172640);
   color: var(--sia-text, #e8f0ff);
   padding: 6px 10px;
   font: inherit;
@@ -100,11 +100,14 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 }
 .btn:hover { border-color: var(--sia-accent, #38bdf8); }
 .btn.primary {
-  background: linear-gradient(180deg, #7dd3fc, #38bdf8);
-  color: #041420;
+  background: var(--aud-primary-bg, linear-gradient(180deg, #7dd3fc, #38bdf8));
+  color: var(--aud-primary-fg, #041420);
   border-color: transparent;
 }
-.btn.danger { border-color: rgba(251, 113, 133, .55); color: #fda4af; }
+.btn.danger {
+  border-color: color-mix(in srgb, var(--sia-bad, #fb7185) 55%, transparent);
+  color: var(--sia-bad, #fda4af);
+}
 .btn.ghost { color: var(--sia-muted, #8fa3c8); }
 
 .bench-head {
@@ -127,22 +130,22 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   color: var(--sia-muted, #8fa3c8);
 }
 .bench-chip.on {
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, .42);
-  background: rgba(251, 191, 36, .12);
+  color: var(--sia-warn, #fbbf24);
+  border-color: color-mix(in srgb, var(--sia-warn, #fbbf24) 42%, transparent);
+  background: color-mix(in srgb, var(--sia-warn, #fbbf24) 12%, transparent);
 }
 .bench-sensor {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 6px 8px;
   align-items: center;
-  border-top: 1px solid rgba(34, 49, 77, .55);
+  border-top: 1px solid color-mix(in srgb, var(--sia-border, #22314d) 55%, transparent);
   padding-top: 6px;
   margin-top: 6px;
 }
 .bench-sensor:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 .bench-value { font-family: Consolas, monospace; font-size: 13px; font-weight: 700; }
-.bench-value.fault { color: #fb7185; }
+.bench-value.fault { color: var(--sia-bad, #fb7185); }
 .bench-controls { display: flex; gap: 5px; align-items: center; grid-column: 1 / span 2; }
 .bench-controls input { width: 84px; }
 
@@ -153,7 +156,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
   margin-bottom: 7px;
 }
 .wifi-card {
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: 9px;
   padding: 6px 8px;

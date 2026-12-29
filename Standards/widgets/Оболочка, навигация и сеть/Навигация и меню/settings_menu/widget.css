@@ -1,6 +1,6 @@
 /* MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT */
 html, body { height: 100%; margin: 0; background: transparent; }
-body { font-family: "Segoe UI", Arial, sans-serif; color: #e6eefc; overflow: hidden; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e6eefc); overflow: hidden; }
 
 .settings-menu {
   box-sizing: border-box;
@@ -10,9 +10,9 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e6eefc; overflow: hid
   flex-direction: column;
   padding: 10px;
   gap: 8px;
-  background: #0f1a2c;
-  border: 1px solid #22314d;
-  border-radius: 12px;
+  background: var(--sia-card, #0f1a2c);
+  border: 1px solid var(--sia-border, #22314d);
+  border-radius: var(--aud-radius, 12px);
   overflow: hidden;
 }
 
@@ -22,7 +22,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e6eefc; overflow: hid
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #6b7d9c;
+  color: var(--sia-muted, #6b7d9c);
   padding: 2px 4px 0;
 }
 
@@ -34,7 +34,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e6eefc; overflow: hid
   gap: 4px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: #2c3e5e transparent;
+  scrollbar-color: var(--sia-border, #2c3e5e) transparent;
 }
 
 .sm-list button {
@@ -49,19 +49,19 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e6eefc; overflow: hid
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
-  color: #c3d2ea;
+  color: var(--sia-text, #c3d2ea);
   font: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.sm-list button:hover { background: rgba(34, 49, 77, 0.4); color: #e6eefc; }
+.sm-list button:hover { background: var(--sia-panel, rgba(34, 49, 77, 0.4)); color: var(--sia-text, #e6eefc); }
 .sm-list button.active {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #e6eefc;
+  background: color-mix(in srgb, var(--sia-accent, #38bdf8) 12%, transparent);
+  border-color: color-mix(in srgb, var(--sia-accent, #38bdf8) 35%, transparent);
+  color: var(--sia-text, #e6eefc);
 }
 .sm-list .label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sm-list .chev { flex: 0 0 auto; color: #6b7d9c; font-size: 14px; line-height: 1; }
-.sm-list button.active .chev { color: #38bdf8; }
+.sm-list .chev { flex: 0 0 auto; color: var(--sia-muted, #6b7d9c); font-size: 14px; line-height: 1; }
+.sm-list button.active .chev { color: var(--sia-accent, #38bdf8); }

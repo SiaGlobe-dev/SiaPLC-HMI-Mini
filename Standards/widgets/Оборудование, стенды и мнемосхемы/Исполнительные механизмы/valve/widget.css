@@ -8,20 +8,21 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
 }
 
 .card {
-  --acc: #34d399;
-  --warn: #f87171;
+  --acc: var(--sia-ok, #34d399);
+  --warn: var(--sia-bad, #f87171);
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   padding: 9px 12px 10px;
-  border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  border-radius: var(--aud-radius, 14px);
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
+  box-shadow: var(--aud-shadow, none);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -29,12 +30,14 @@ body {
 }
 
 .card.on {
-  border-color: #1f5a44;
+  border-color: var(--sia-ok, #1f5a44);
   background: linear-gradient(160deg, #10291f, #101a2b 65%);
+  background: linear-gradient(160deg, var(--sia-ok-soft, #10291f), var(--sia-card, #101a2b) 65%);
 }
 
 .card.off {
-  border-color: #5a2a2e;
+  border-color: var(--sia-bad, #5a2a2e);
+  border-color: color-mix(in srgb, var(--sia-bad, #f87171) 55%, var(--sia-border, #1e2f4d));
 }
 
 .head {
@@ -63,8 +66,11 @@ body {
   padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.3);
+  border-color: var(--sia-border, rgba(148, 163, 184, 0.3));
   background: rgba(148, 163, 184, 0.08);
+  background: var(--sia-panel, var(--panel-alt, rgba(148, 163, 184, 0.08)));
   color: #a9b8d4;
+  color: var(--sia-muted, #a9b8d4);
   transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -73,12 +79,17 @@ body {
   border-color: var(--acc);
   color: #04211a;
   box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--sia-ok, #34d399) 45%, transparent);
 }
 
 .card.off .state {
   background: rgba(248, 113, 113, 0.14);
+  background: color-mix(in srgb, var(--sia-bad, #f87171) 14%, transparent);
   border-color: rgba(248, 113, 113, 0.55);
+  border-color: color-mix(in srgb, var(--sia-bad, #f87171) 55%, var(--sia-border, #f87171));
   color: #ffc6c6;
+  color: var(--sia-bad, #ffc6c6);
+  color: color-mix(in srgb, var(--sia-bad, #ffc6c6) 78%, var(--sia-text, #ffc6c6));
 }
 
 .stage {
@@ -98,19 +109,19 @@ body {
 }
 
 .pipe {
-  fill: #17243c;
-  stroke: #2b3d61;
+  fill: var(--sia-panel, var(--panel-alt, #17243c));
+  stroke: var(--sia-border, #2b3d61);
   stroke-width: 1.4;
   transition: stroke 0.3s, fill 0.3s;
 }
 
 .pipe-in {
-  fill: #0c1628;
+  fill: var(--sia-track, #0c1628);
   transition: fill 0.3s;
 }
 
 .flange {
-  stroke: #33496f;
+  stroke: var(--sia-muted, #33496f);
   stroke-width: 4;
   stroke-linecap: round;
   transition: stroke 0.3s;
@@ -127,21 +138,21 @@ body {
 }
 
 .stem {
-  fill: #3d5274;
+  fill: var(--sia-muted, #3d5274);
   transition: fill 0.3s;
 }
 
 .body {
-  fill: #16233a;
-  stroke: #52617e;
+  fill: var(--sia-panel, var(--panel-alt, #16233a));
+  stroke: var(--sia-muted, #52617e);
   stroke-width: 1.8;
   stroke-linejoin: round;
   transition: fill 0.3s, stroke 0.3s;
 }
 
 .hub {
-  fill: #243553;
-  stroke: #7d8fae;
+  fill: var(--sia-track, #243553);
+  stroke: var(--sia-muted, #7d8fae);
   stroke-width: 1.4;
   transition: fill 0.3s, stroke 0.3s;
 }
@@ -153,56 +164,77 @@ body {
 }
 
 .ring {
-  fill: rgba(16, 26, 43, 0.65);
-  stroke: #7d8fae;
+  fill: var(--sia-panel, var(--panel-alt, rgba(16, 26, 43, 0.65)));
+  stroke: var(--sia-muted, #7d8fae);
   stroke-width: 2.4;
   transition: stroke 0.3s;
 }
 
 .spoke {
-  stroke: #7d8fae;
+  stroke: var(--sia-muted, #7d8fae);
   stroke-width: 2;
   stroke-linecap: round;
   transition: stroke 0.3s;
 }
 
 .knob {
-  fill: #ffd166;
+  fill: var(--sia-warn, #ffd166);
   transition: fill 0.3s;
 }
 
 .waxle {
-  fill: #243553;
-  stroke: #7d8fae;
+  fill: var(--sia-track, #243553);
+  stroke: var(--sia-muted, #7d8fae);
   stroke-width: 1.2;
   transition: fill 0.3s, stroke 0.3s;
 }
 
 /* Открыт (класс .on ставит widget.js по live-значению): зелёный, поток движется. */
-.card.on .body { fill: rgba(52, 211, 153, 0.16); stroke: var(--acc); }
-.card.on .hub { fill: #0f3b2d; stroke: #9af0cb; }
-.card.on .stem { fill: #2e8c68; }
+.card.on .body {
+  fill: rgba(52, 211, 153, 0.16);
+  fill: color-mix(in srgb, var(--sia-ok, #34d399) 16%, transparent);
+  stroke: var(--acc);
+}
+.card.on .hub { fill: var(--sia-ok-soft, #0f3b2d); stroke: var(--sia-ok, #9af0cb); }
+.card.on .stem { fill: var(--sia-ok, #2e8c68); }
 .card.on .ring { stroke: var(--acc); }
 .card.on .spoke { stroke: var(--acc); }
-.card.on .knob { fill: #d1fae5; }
+.card.on .knob { fill: var(--sia-ok, #d1fae5); }
 .card.on .waxle { stroke: var(--acc); }
-.card.on .flange { stroke: #2d8c68; }
-.card.on .pipe { stroke: #1f5a44; }
+.card.on .flange { stroke: var(--sia-ok, #2d8c68); }
+.card.on .pipe { stroke: var(--sia-ok, #1f5a44); }
 .card.on .flow {
   opacity: calc(0.25 + 0.75 * var(--open, 1));
   animation: flow var(--flowDur, 1.2s) linear infinite;
 }
 
 /* Закрыт (класс .off): красный, потока нет. */
-.card.off .body { fill: rgba(248, 113, 113, 0.1); stroke: var(--warn); }
-.card.off .hub { fill: #3a1a1e; stroke: #fca5a5; }
-.card.off .stem { fill: #8c3d43; }
+.card.off .body {
+  fill: rgba(248, 113, 113, 0.1);
+  fill: color-mix(in srgb, var(--sia-bad, #f87171) 10%, transparent);
+  stroke: var(--warn);
+}
+.card.off .hub {
+  fill: #3a1a1e;
+  fill: color-mix(in srgb, var(--sia-bad, #f87171) 22%, var(--sia-card, #101a2b));
+  stroke: var(--sia-bad, #fca5a5);
+}
+.card.off .stem {
+  fill: #8c3d43;
+  fill: color-mix(in srgb, var(--sia-bad, #f87171) 60%, var(--sia-card, #101a2b));
+}
 .card.off .ring,
 .card.off .spoke { stroke: var(--warn); }
-.card.off .knob { fill: #fca5a5; }
+.card.off .knob { fill: var(--sia-bad, #fca5a5); }
 .card.off .waxle { stroke: var(--warn); }
-.card.off .flange { stroke: #8c3d43; }
-.card.off .pipe { stroke: #5a2a2e; }
+.card.off .flange {
+  stroke: #8c3d43;
+  stroke: color-mix(in srgb, var(--sia-bad, #f87171) 60%, var(--sia-border, #101a2b));
+}
+.card.off .pipe {
+  stroke: #5a2a2e;
+  stroke: color-mix(in srgb, var(--sia-bad, #f87171) 55%, var(--sia-border, #101a2b));
+}
 
 @keyframes flow {
   to { stroke-dashoffset: -32; }
@@ -219,8 +251,9 @@ body {
   font-weight: 800;
   font-size: 15px;
   line-height: 1;
-  color: #ffd166;
+  color: var(--sia-warn, #ffd166);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--sia-bg, #000) 60%, transparent);
 }
 
 .readout[hidden] { display: none; }
@@ -228,5 +261,5 @@ body {
 .readout .unit {
   font-size: 11px;
   font-weight: 700;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
 }

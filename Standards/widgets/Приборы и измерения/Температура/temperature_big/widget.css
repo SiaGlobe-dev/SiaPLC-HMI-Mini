@@ -24,9 +24,10 @@ body {
   justify-content: center;
   gap: 4px;
   padding: 8px 16px;
-  border-radius: 14px;
+  border-radius: var(--aud-radius, 14px);
   background: var(--sia-card, #101a2b);
   border: 1px solid var(--sia-border, transparent);
+  box-shadow: var(--aud-shadow, none);
   container-type: size;
   overflow: hidden;
 
@@ -40,6 +41,7 @@ body {
   border: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
 
 body.no-background {
@@ -87,3 +89,10 @@ body.no-background {
 /* Пороги стандарта 2.0: предупреждение и авария/обрыв датчика. */
 .temperature-big.warn .temp-value { color: var(--sia-warn, #d8a84e); }
 .temperature-big.alarm .temp-value { color: var(--sia-bad, #ff7b7b); }
+
+/* Нагрев: рамка и единицы измерения становятся тёплыми, пока нагреватель включён. */
+.temperature-big.heating {
+  border-color: var(--sia-heat, #fb923c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sia-heat, #fb923c) 18%, transparent), var(--aud-shadow, none);
+}
+.temperature-big.heating .temp-unit { color: var(--sia-heat, #fb923c); }

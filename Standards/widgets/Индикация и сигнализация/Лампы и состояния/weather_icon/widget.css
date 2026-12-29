@@ -1,0 +1,108 @@
+/* MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT */
+html, body { height: 100%; margin: 0; background: transparent; }
+body { color: var(--sia-text, #e8f0ff); font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
+
+.weather-icon {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  border-radius: var(--aud-radius, 14px);
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, transparent);
+  box-shadow: var(--aud-shadow, none);
+  container-type: size;
+  overflow: hidden;
+}
+.weather-icon.no-card { padding: 4px 2px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+
+.weather-title {
+  min-width: 0;
+  font-size: clamp(11px, 7cqw, 16px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--sia-muted, #8fa3c8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.weather-command {
+  justify-self: end;
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--sia-accent, #38bdf8) 45%, transparent);
+  border-radius: 999px;
+  color: var(--sia-accent, #38bdf8);
+  font: 700 clamp(11px, 6cqw, 15px)/1.25 Consolas, "Cascadia Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.weather-stage {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.weather-glyph {
+  display: block;
+  width: clamp(42px, min(48cqw, 44cqh), 128px);
+  height: auto;
+  aspect-ratio: 1;
+  color: var(--sia-accent, #38bdf8);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--sia-accent, #38bdf8) 24%, transparent));
+}
+.weather-emoji {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: clamp(40px, min(45cqw, 44cqh), 112px);
+  font-weight: 400;
+  line-height: 1;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .24));
+  white-space: nowrap;
+}
+.weather-icon.use-emoji .weather-glyph { display: none; }
+.weather-icon.use-emoji .weather-emoji { display: inline-flex; }
+.weather-name {
+  grid-column: 1 / -1;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(12px, 7.5cqw, 23px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--sia-text, #e8f0ff);
+  /* Длинное название («Переменная облачность») переносится на две строки, а не пропадает. */
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.weather-icon.no-name .weather-name { display: none; }
+.weather-icon.no-title .weather-title { display: none; }
+.weather-icon.is-empty .weather-glyph,
+.weather-icon.is-empty .weather-emoji { display: none; }
+.weather-icon.is-empty .weather-stage::after {
+  content: "—";
+  color: var(--sia-muted, #8fa3c8);
+  font-size: clamp(38px, min(42cqw, 48cqh), 96px);
+  font-weight: 400;
+  line-height: 1;
+}
+.weather-icon.is-empty .weather-name { color: var(--sia-muted, #8fa3c8); }
+
+@media (prefers-color-scheme: light) {
+  html:not([data-hmi-audience]) body { color: #0f172a; }
+  html:not([data-hmi-audience]) .weather-icon { background: #ffffff; border-color: #cbd5e1; }
+  html:not([data-hmi-audience]) .weather-name { color: #0f172a; }
+  html:not([data-hmi-audience]) .weather-title { color: #475569; }
+  html:not([data-hmi-audience]) .weather-glyph,
+  html:not([data-hmi-audience]) .weather-command { color: #0369a1; }
+}

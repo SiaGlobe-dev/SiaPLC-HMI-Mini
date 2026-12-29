@@ -56,6 +56,23 @@ function siaWidgetJsonFetch() {
     return "rgba(" + r + ", " + g + ", " + b + ", " + a + ")";
   }
 
+  // Старые тёмные цвета по умолчанию (#0d192b / #0a1322) в теме панели
+  // заменяем переменными темы; явно выбранный пользователем цвет сохраняем.
+  function tileBackground(color, alpha) {
+    var text = String(color == null ? "" : color).trim();
+    if (!text || /^#?0d192b$/i.test(text)) {
+      var a = clampNumber(alpha, 0, 1, 1) * 100;
+      return "color-mix(in srgb, var(--sia-panel, #0d192b) " + a.toFixed(1) + "%, transparent)";
+    }
+    return rgba(color, alpha);
+  }
+
+  function backdropPaint(color) {
+    var text = String(color == null ? "" : color).trim();
+    if (!text || /^#?0a1322$/i.test(text)) { return "var(--bg, #0a1322)"; }
+    return rgba(color, 1, 1);
+  }
+
   function drawIcon(name) {
     var svg = document.getElementById("icon");
     if (!svg) { return; }
@@ -77,11 +94,11 @@ function siaWidgetJsonFetch() {
     var labelEl = document.getElementById("label");
     if (labelEl) { labelEl.textContent = label; }
     btn.classList.toggle("has-label", label.length > 0);
-    btn.style.background = rgba(demo.bg, demo.opacity);
+    btn.style.background = tileBackground(demo.bg, demo.opacity);
     btn.style.borderRadius = clampNumber(demo.radius, 0, 40, 16) + "px";
     // «Окно» кадра красим в цвет того, на чём кнопка лежит: полупрозрачная
     // плитка просвечивает, а вокруг неё не остаётся белого прямоугольника.
-    var backdrop = rgba(demo.backdrop, 1, 1);
+    var backdrop = backdropPaint(demo.backdrop);
     document.documentElement.style.background = backdrop;
     document.body.style.background = backdrop;
     var page = String(demo.targetPage == null ? "" : demo.targetPage);

@@ -22,9 +22,15 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 DEFAULT_WIDGETS = PROJECT / "Standards" / "widgets"
 DEFAULT_SHEETS = PROJECT.parent.parent.parent / "Plans" / "_reports"
-BG = (13, 22, 38)  # #0d1626 — тот же нейтральный фон, что gridBg харнесса Inspector
+BG = (13, 22, 38)  # #0d1626 — запасной фон; тема ниже задаёт свой
 W, H = 360, 200
 PAD = 10
+THEME_BG = {
+    "luma-1": (255, 248, 238),   # #FFF8EE
+    "kiber-7": (244, 247, 251),  # #F4F7FB
+    "vectra-9": (7, 11, 18),     # #070B12
+    "qubit-11": (11, 22, 39),    # #0B1627
+}
 
 CONTROL10 = [
     ("action_button", "кнопка действия"),
@@ -47,7 +53,7 @@ def font(size):
     return ImageFont.load_default()
 
 
-def compose_one(raw_path: Path) -> Image.Image:
+def compose_one(raw_path: Path, bg=BG) -> Image.Image:
     im = Image.open(raw_path)
     im.load()
     im = im.convert("RGB")
@@ -56,7 +62,7 @@ def compose_one(raw_path: Path) -> Image.Image:
     k = min(box_w / rw, box_h / rh)
     nw, nh = max(1, round(rw * k)), max(1, round(rh * k))
     resized = im.resize((nw, nh), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGB", (W, H), BG)
+    canvas = Image.new("RGB", (W, H), bg)
     canvas.paste(resized, ((W - nw) // 2, (H - nh) // 2))
     return canvas
 
@@ -114,8 +120,10 @@ def main():
     ap.add_argument("--out-dir", default="", help="вместо канонических путей: сложить 360×200 сюда")
     ap.add_argument("--sheets", default="", help="папка для контрольных листов (по умолчанию Plans/_reports)")
     ap.add_argument("--no-sheets", action="store_true")
+    ap.add_argument("--theme", default="luma-1", help="тема фона: luma-1, kiber-7, vectra-9, qubit-11")
     args = ap.parse_args()
     raw = Path(args.raw)
+    bg = THEME_BG.get(args.theme or "luma-1", BG)
     metrics = json.loads((raw / "metrics.json").read_text(encoding="utf-8"))
     ids = sorted(metrics)
     out_dir = Path(args.out_dir) if args.out_dir else None
@@ -132,7 +140,7 @@ def main():
             errors.append(wid + ": нет сырого снимка")
             continue
         try:
-            im = compose_one(rp)
+            im = compose_one(rp, bg)
             if out_dir:
                 out_dir.mkdir(parents=True, exist_ok=True)
                 dest = out_dir / (wid + ".png")

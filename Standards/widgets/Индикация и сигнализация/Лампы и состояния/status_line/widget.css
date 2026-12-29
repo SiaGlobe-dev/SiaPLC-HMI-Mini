@@ -29,7 +29,7 @@ body.no-background { background: transparent; }
   min-width: 0;
   min-height: clamp(34px, 64cqh, 56px);
   padding: 8px 14px;
-  border-radius: 14px;
+  border-radius: var(--aud-radius, 14px);
   background: var(--sia-card, #0b1220);
   border: 1px solid var(--sia-border, #1e2f4d);
 }
@@ -51,8 +51,8 @@ body.no-background { background: transparent; }
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #64748b;
-  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.16);
+  background: var(--sia-muted, #64748b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-muted, #64748b) 16%, transparent);
 }
 
 .status-dot.hidden { display: none; }
@@ -85,44 +85,45 @@ body.no-background { background: transparent; }
 }
 
 .status-card.tone-idle .status-dot {
-  background: #64748b;
-  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.16);
+  background: var(--sia-muted, #64748b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-muted, #64748b) 16%, transparent);
 }
 
 .status-card.tone-ready .status-dot {
-  background: #38bdf8;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+  background: var(--sia-accent, #38bdf8);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-accent, #38bdf8) 18%, transparent);
 }
 
-.status-card.tone-ready .status-text b { color: var(--sia-accent, #38bdf8); }
+.status-card.tone-ready .status-text b { color: color-mix(in srgb, var(--sia-accent, #38bdf8) 60%, var(--sia-text, #38bdf8)); }
 
 .status-card.tone-warn .status-dot {
-  background: #f59e0b;
-  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+  background: var(--sia-warn, #f59e0b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-warn, #f59e0b) 18%, transparent);
 }
 
-.status-card.tone-warn .status-text b { color: var(--sia-warn, #d8a84e); }
+.status-card.tone-warn .status-text b { color: color-mix(in srgb, var(--sia-warn, #d8a84e) 60%, var(--sia-text, #d8a84e)); }
 
 .status-card.tone-ok .status-dot {
-  background: #34d399;
-  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+  background: var(--sia-ok, #34d399);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-ok, #34d399) 18%, transparent);
 }
 
-.status-card.tone-ok .status-text b { color: var(--sia-good, #4ade80); }
+.status-card.tone-ok .status-text b { color: color-mix(in srgb, var(--sia-ok, #4ade80) 60%, var(--sia-text, #4ade80)); }
 
 .status-card.tone-bad .status-dot {
-  background: #ef4444;
-  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+  background: var(--sia-bad, #ef4444);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sia-bad, #ef4444) 20%, transparent);
 }
 
-.status-card.tone-bad .status-text b { color: var(--sia-bad, #ff7b7b); }
+.status-card.tone-bad .status-text b { color: color-mix(in srgb, var(--sia-bad, #ff7b7b) 60%, var(--sia-text, #ff7b7b)); }
 
-.status-card.tone-bad { border-color: rgba(239, 68, 68, 0.42); }
-.status-card.tone-warn { border-color: rgba(245, 158, 11, 0.38); }
-.status-card.tone-ok { border-color: rgba(52, 211, 153, 0.32); }
-.status-card.tone-ready { border-color: rgba(56, 189, 248, 0.32); }
+.status-card.tone-bad { border-color: color-mix(in srgb, var(--sia-bad, #ef4444) 42%, transparent); }
+.status-card.tone-warn { border-color: color-mix(in srgb, var(--sia-warn, #f59e0b) 38%, transparent); }
+.status-card.tone-ok { border-color: color-mix(in srgb, var(--sia-ok, #34d399) 32%, transparent); }
+.status-card.tone-ready { border-color: color-mix(in srgb, var(--sia-accent, #38bdf8) 32%, transparent); }
 
+/* Без темы панели сохраняем прежний светлый вид на светлой ОС; тема панели всегда главнее. */
 @media (prefers-color-scheme: light) {
-  .status-card { background: #ffffff; border-color: #cbd5e1; }
-  .status-text b { color: #0f172a; }
+  html:not([data-hmi-audience]) .status-card { background: #ffffff; border-color: #cbd5e1; }
+  html:not([data-hmi-audience]) .status-text b { color: #0f172a; }
 }

@@ -7,20 +7,20 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
   container-type: size;
 }
 
 .alarm-card {
-  --c: #ef4444;
+  --c: var(--sia-bad, #ef4444);
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   padding: 8px 12px;
   border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -45,7 +45,7 @@ body {
   display: inline-flex;
   width: clamp(16px, 24cqh, 28px);
   height: clamp(16px, 24cqh, 28px);
-  color: #64748b;
+  color: var(--sia-muted, #64748b);
   transform-origin: 50% 10%;
 }
 
@@ -55,7 +55,7 @@ body {
   min-width: 0;
   font-size: clamp(11px, 16cqh, 15px);
   font-weight: 600;
-  color: #cfe0ff;
+  color: var(--sia-text, #cfe0ff);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -66,7 +66,7 @@ body {
   font-size: clamp(13px, 26cqh, 26px);
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -75,16 +75,16 @@ body {
 .alarm-ack {
   font-size: clamp(9px, 9cqh, 11px);
   line-height: 1.1;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .alarm-card[data-state="on"] {
-  background: #2a1318;
+  background: var(--sia-heat-soft, #2a1318);
   border-color: var(--c);
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2), inset 0 0 24px rgba(239, 68, 68, 0.12);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 20%, transparent), inset 0 0 24px color-mix(in srgb, var(--c) 12%, transparent);
 }
 
 .alarm-card[data-state="on"] .alarm-bell {
@@ -94,12 +94,12 @@ body {
 }
 
 .alarm-card[data-state="on"] .alarm-state { color: var(--c); }
-.alarm-card[data-state="on"] .alarm-title { color: #ffffff; }
+.alarm-card[data-state="on"] .alarm-title { color: var(--sia-text, #ffffff); }
 
-.alarm-card[data-state="off"] .alarm-bell { color: #34d399; }
-.alarm-card[data-state="off"] .alarm-state { color: #8fa3c8; }
+.alarm-card[data-state="off"] .alarm-bell { color: var(--sia-ok, #34d399); }
+.alarm-card[data-state="off"] .alarm-state { color: var(--sia-muted, #8fa3c8); }
 
-.alarm-card[data-state="unknown"] .alarm-state { color: #6f84a8; }
+.alarm-card[data-state="unknown"] .alarm-state { color: var(--sia-muted, #6f84a8); }
 .alarm-card[data-state="unknown"] .alarm-bell { opacity: 0.55; }
 
 @keyframes alarm-bell {
@@ -114,12 +114,13 @@ body {
   .alarm-card[data-state="on"] .alarm-bell { animation: none; }
 }
 
+/* Светлый системный запас — только без темы панели, чтобы не перебивать data-hmi-audience. */
 @media (prefers-color-scheme: light) {
-  .alarm-card { background: #ffffff; border-color: #cbd5e1; }
-  .alarm-title { color: #0f172a; }
-  .alarm-state { color: #475569; }
-  .alarm-card[data-state="on"] { background: #fef2f2; }
-  .alarm-card[data-state="on"] .alarm-title { color: #7f1d1d; }
-  .alarm-card[data-state="on"] .alarm-state { color: #b91c1c; }
-  .alarm-card[data-state="on"] .alarm-bell { color: #dc2626; }
+  html:not([data-hmi-audience]) .alarm-card { background: #ffffff; border-color: #cbd5e1; }
+  html:not([data-hmi-audience]) .alarm-title { color: #0f172a; }
+  html:not([data-hmi-audience]) .alarm-state { color: #475569; }
+  html:not([data-hmi-audience]) .alarm-card[data-state="on"] { background: #fef2f2; }
+  html:not([data-hmi-audience]) .alarm-card[data-state="on"] .alarm-title { color: #7f1d1d; }
+  html:not([data-hmi-audience]) .alarm-card[data-state="on"] .alarm-state { color: #b91c1c; }
+  html:not([data-hmi-audience]) .alarm-card[data-state="on"] .alarm-bell { color: #dc2626; }
 }

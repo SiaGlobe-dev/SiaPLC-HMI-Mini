@@ -7,7 +7,7 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
 }
 
@@ -16,9 +16,10 @@ body {
   width: 100%;
   height: 100%;
   padding: 10px 14px;
-  border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  border-radius: var(--aud-radius, 14px);
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
+  box-shadow: var(--aud-shadow, none);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -36,7 +37,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -47,21 +48,21 @@ body {
   font-family: Consolas, "Courier New", ui-monospace, monospace;
   font-size: 22px;
   font-weight: 700;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   white-space: nowrap;
 }
 
 .meter-unit {
   font-size: 13px;
   margin-left: 3px;
-  color: #38bdf8;
+  color: var(--sia-accent, #38bdf8);
 }
 
 .meter-track {
   height: 10px;
   border-radius: 999px;
-  background: #0b1220;
-  border: 1px solid #243149;
+  background: var(--sia-track, #0b1220);
+  border: 1px solid var(--sia-border, #243149);
   overflow: hidden;
 }
 
@@ -70,6 +71,7 @@ body {
   width: 0%;
   border-radius: inherit;
   background: linear-gradient(90deg, #38bdf8, #34d399);
+  background: linear-gradient(90deg, var(--sia-accent, #38bdf8), var(--sia-ok, #34d399));
   transition: width 0.2s ease;
 }
 
@@ -77,6 +79,6 @@ body {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #6f84a8;
+  color: var(--sia-muted, #6f84a8);
   font-family: Consolas, "Courier New", ui-monospace, monospace;
 }

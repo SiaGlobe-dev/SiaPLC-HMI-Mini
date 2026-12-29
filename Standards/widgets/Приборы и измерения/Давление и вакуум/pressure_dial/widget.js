@@ -76,7 +76,7 @@ function siaWidgetJsonFetch() {
       g.setAttribute("transform", "rotate(" + (-135 + f * 270).toFixed(2) + " " + cx + " " + cy + ")");
       var dec = num(cfg.decimals, 1); dec = Math.max(0, Math.min(3, Math.round(dec)));
       dv.textContent = (typeof v === "number" && isFinite(v)) ? v.toFixed(dec) : String(v);
-      dv.style.color = (v >= alarm) ? "#f87171" : (v >= warn) ? "#fbbf24" : "#e2e8f0";
+      dv.style.color = (v >= alarm) ? "var(--sia-bad, #f87171)" : (v >= warn) ? "var(--sia-warn, #fbbf24)" : "var(--sia-text, #e2e8f0)";
     }
     function update(c) {
       vmin = num(c.min, vmin); vmax = num(c.max, vmax); if (vmax <= vmin) vmax = vmin + 1;

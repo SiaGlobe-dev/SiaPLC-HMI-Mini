@@ -8,11 +8,16 @@
  * Харнесс в display-only режиме не шлёт значения, поэтому генератор сам посылает
  * в iframe тот же пакет, что и панель: { source:'sia-scene', type:'values', values }.
  * Снимок делается headless Edge/CDP с DPR=2 по прямоугольнику именно этого iframe.
- * Компоновка на 360×200 (нейтральный фон #0d1626, contain) — hmi-preview-compose.py.
+ * Компоновка на 360×200 (фон темы, contain) — hmi-preview-compose.py.
+ *
+ * Тема: по умолчанию LUMA-1 (--theme luma-1). В кадр виджета подкладывается
+ * web/panel-editor/hmi-audience.css и html[data-hmi-audience=<тема>], чтобы
+ * превью было снято ровно в той палитре, в которой виджет работает в пульте.
  *
  * Запуск:  node tools/hmi-preview-render.mjs --write
  *          (Inspector должен слушать http://127.0.0.1:48830 с --root ...\Standards\widgets;
  *           --base URL переопределяет адрес; --out DIR — временную папку сырых снимков;
+ *           --theme luma-1|vectra-9|kiber-7|qubit-11 — тема кадра (по умолчанию luma-1);
  *           --only id1,id2 — точечная пересъёмка; --no-write — только сырой прогон.)
  */
 import fs from 'node:fs';
@@ -33,6 +38,13 @@ const BASE = arg('--base', process.env.INSPECTOR_BASE || 'http://127.0.0.1:48830
 const OUT = path.resolve(arg('--out', path.join(os.tmpdir(), 'hmi-widget-preview')));
 const ONLY = new Set(arg('--only', '').split(',').map(s => s.trim()).filter(Boolean));
 const WRITE = args.includes('--write');
+const THEME = arg('--theme', 'luma-1');
+const THEME_IDS = ['luma-1', 'vectra-9', 'kiber-7', 'qubit-11'];
+if (!THEME_IDS.includes(THEME)) throw new Error('--theme: неизвестная тема ' + THEME);
+const THEME_DARK = THEME === 'qubit-11' || THEME === 'vectra-9';
+const THEME_BG_CSS = { 'luma-1': '#FFF8EE', 'kiber-7': '#F4F7FB', 'vectra-9': '#070B12', 'qubit-11': '#0B1627' }[THEME];
+const THEME_CSS_PATH = path.join(PROJECT, 'web', 'panel-editor', 'hmi-audience.css');
+const THEME_CSS = fs.existsSync(THEME_CSS_PATH) ? fs.readFileSync(THEME_CSS_PATH, 'utf8') : '';
 const EDGE = process.env.HMI_EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const CDP_PORT = Number(process.env.HMI_CDP_PORT || 49337);
 const CELL = 43;
@@ -188,11 +200,14 @@ async function main() {
   catalog.sort((a, b) => a.id.localeCompare(b.id));
   const catalogIds = new Set(catalog.map(c => c.id));
   for (const key of Object.keys(overrides)) {
-    if (!catalogIds.has(key)) throw new Error('В hmi-preview-demo.json неизвестный id: ' + key);
+    if (!catalogIds.has(key)) {
+      delete overrides[key];
+      console.log('hmi-preview-demo.json: пропуск устаревшего id ' + key);
+    }
   }
   if (ONLY.size) for (const id of ONLY) if (!catalogIds.has(id)) throw new Error('--only: неизвестный id: ' + id);
   const targets = ONLY.size ? catalog.filter(c => ONLY.has(c.id)) : catalog;
-  console.log('Каталог: ' + ROOT + ' -> ' + catalog.length + ' widget.json; снимаем ' + targets.length);
+  console.log('Каталог: ' + ROOT + ' -> ' + catalog.length + ' widget.json; снимаем ' + targets.length + '; тема ' + THEME);
   const state = await (await fetch(BASE + '/api/state')).json();
   if (!state.ok) throw new Error('Inspector /api/state: ' + JSON.stringify(state));
   console.log('Inspector ' + state.version + ': root=' + state.root + ', widgets=' + state.widgets + ', job=' + (state.job && state.job.state));
@@ -266,6 +281,8 @@ async function main() {
     for (const c of targets) {
       const ov = overrides[c.id] || {};
       const payload = derive(c.json, ov);
+      payload.themeAppearance = THEME_DARK ? 'dark' : 'light';
+      if (c.id === 'theme_switch') payload.theme = THEME;
       const tablet = c.json.sizes && c.json.sizes.tablet;
       const baseW = tablet && tablet.w > 0 && tablet.h > 0 ? tablet.w * CELL : 4 * CELL;
       const baseH = tablet && tablet.w > 0 && tablet.h > 0 ? tablet.h * CELL : 2 * CELL;
@@ -294,8 +311,11 @@ async function main() {
         continue;
       }
       // Свой логический размер (характерный для сложных/широких auto-виджетов).
-      await evaluate(`(()=>{const ifr=document.querySelector('#grid iframe');if(!ifr)return false;ifr.style.width='${vp.w}px';ifr.style.height='${vp.h}px';ifr.style.display='block';return true;})()`);
+      await evaluate(`(()=>{const ifr=document.querySelector('#grid iframe');if(!ifr)return false;ifr.style.width='${vp.w}px';ifr.style.height='${vp.h}px';ifr.style.display='block';ifr.style.background='${THEME_BG_CSS}';return true;})()`);
       await sleep(140);
+      // Тема пульта: тот же hmi-audience.css и data-hmi-audience, что в предпросмотре редактора.
+      await evaluate(`(()=>{document.documentElement.style.background='${THEME_BG_CSS}';document.body.style.background='${THEME_BG_CSS}';const g=document.getElementById('grid');if(g)g.style.background='${THEME_BG_CSS}';const ifr=document.querySelector('#grid iframe');const d=ifr&&ifr.contentDocument;if(!d)return false;const root=d.documentElement;root.setAttribute('data-hmi-audience', ${JSON.stringify(THEME)});['--text','--bg','--panel','--line','--acc','--muted','--btn-text','--text-hover','--highlight'].forEach(k=>root.style.removeProperty(k));let st=d.getElementById('sia-preview-theme');if(!st){st=d.createElement('style');st.id='sia-preview-theme';(d.head||root).appendChild(st);}st.textContent=${JSON.stringify(THEME_CSS)};return true;})()`);
+      await sleep(120);
       const payloadJson = JSON.stringify(JSON.stringify(payload));
       for (const pause of [0, 140, 260]) {
         if (pause) await sleep(pause);
@@ -310,7 +330,7 @@ async function main() {
         }
       }
       await sleep(520);
-      const info2 = await evaluate(`(()=>{const ifr=document.querySelector('#grid iframe');if(!ifr)return {ok:false,err:'iframe gone'};const d=ifr.contentDocument,w=ifr.contentWindow;if(!d||!w)return {ok:false,err:'doc gone'};return {ok:true,rect:ifr.getBoundingClientRect().toJSON(),iw:w.innerWidth,ih:w.innerHeight,title:d.title,text:(d.body?d.body.innerText:'').replace(/\\s+/g,' ').trim().slice(0,500),sw:d.documentElement.scrollWidth,sh:d.documentElement.scrollHeight,cw:d.documentElement.clientWidth,ch:d.documentElement.clientHeight};})()`);
+      const info2 = await evaluate(`(()=>{const ifr=document.querySelector('#grid iframe');if(!ifr)return {ok:false,err:'iframe gone'};const d=ifr.contentDocument,w=ifr.contentWindow;if(!d||!w)return {ok:false,err:'doc gone'};return {ok:true,rect:ifr.getBoundingClientRect().toJSON(),iw:w.innerWidth,ih:w.innerHeight,title:d.title,text:(d.body?d.body.innerText:'').replace(/\\s+/g,' ').trim().slice(0,500),sw:d.documentElement.scrollWidth,sh:d.documentElement.scrollHeight,cw:d.documentElement.clientWidth,ch:d.documentElement.clientHeight,audience:d.documentElement.getAttribute('data-hmi-audience'),bg:getComputedStyle(d.body).backgroundColor,color:getComputedStyle(d.body).color};})()`);
       if (!info2 || !info2.ok) {
         metrics[c.id] = { id: c.id, rel: c.rel, folder: c.folder, info: info2, error: 'after payload' };
         console.log('FAIL payload', c.id);
@@ -322,7 +342,7 @@ async function main() {
         clip: { x: info2.rect.x, y: info2.rect.y, width: info2.rect.width, height: info2.rect.height, scale: 1 }
       });
       fs.writeFileSync(path.join(OUT, c.id + '.png'), Buffer.from(shot.data, 'base64'));
-      metrics[c.id] = { id: c.id, rel: c.rel, folder: c.folder, viewport: { w: vp.w, h: vp.h }, info: info2, payload };
+      metrics[c.id] = { id: c.id, rel: c.rel, folder: c.folder, theme: THEME, viewport: { w: vp.w, h: vp.h }, info: info2, payload };
       done++;
       if (done % 10 === 0 || done === targets.length) console.log('снято ' + done + ' / ' + targets.length);
     }
@@ -342,7 +362,7 @@ async function main() {
   if (!failure && WRITE) {
     const py = process.env.HMI_PYTHON || 'python';
     const compose = path.join(HERE, 'hmi-preview-compose.py');
-    const r = spawnSync(py, [compose, '--raw', OUT, '--write', '--sheets', arg('--sheets', '')], { stdio: 'inherit' });
+    const r = spawnSync(py, [compose, '--raw', OUT, '--write', '--theme', THEME, '--sheets', arg('--sheets', '')], { stdio: 'inherit' });
     if (r.status !== 0) { console.error('compose завершился с кодом ' + r.status); process.exitCode = r.status || 1; }
   }
 }

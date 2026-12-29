@@ -1,0 +1,94 @@
+{
+  "schema": "sia.ui.manifest/1",
+  "app": {
+    "id": "SiaPLC-HMI-Mini",
+    "titleKey": "app.name",
+    "subtitleKey": "app.subtitle",
+    "purposeKey": "settings.about_purpose"
+  },
+  "themes": {
+    "ordered": [
+      "luma-1",
+      "vectra-9",
+      "kiber-7",
+      "qubit-11"
+    ],
+    "initial": "luma-1",
+    "presentation": "list"
+  },
+  "languages": {
+    "ordered": [
+      "ru",
+      "en",
+      "zh"
+    ],
+    "initial": "ru",
+    "presentation": "list"
+  },
+  "header": {
+    "actions": [
+      {
+        "id": "save",
+        "icon": "ICON-042",
+        "tooltipKey": "action.save",
+        "command": "hmi.save"
+      },
+      {
+        "id": "reload",
+        "icon": "ICON-023",
+        "tooltipKey": "action.reload",
+        "command": "hmi.reload"
+      },
+      {
+        "id": "extra",
+        "icon": "ICON-029",
+        "tooltipKey": "action.extra_hmi",
+        "command": "hmi.extra"
+      },
+      {
+        "id": "bottom",
+        "icon": "ICON-032",
+        "tooltipKey": "action.bottom",
+        "command": "hmi.bottom"
+      },
+      {
+        "id": "help",
+        "icon": "ICON-016",
+        "tooltipKey": "action.help_hmi",
+        "command": "hmi.help"
+      },
+      {
+        "id": "updates",
+        "icon": "ICON-001",
+        "tooltipKey": "header.update_tip",
+        "command": "updates.check"
+      },
+      {
+        "id": "settings",
+        "icon": "ICON-002",
+        "tooltipKey": "header.settings_tip",
+        "command": "settings.open"
+      }
+    ]
+  },
+  "settings": {
+    "blocks": [
+      "general",
+      "display",
+      "tray",
+      "about"
+    ],
+    "general": {
+      "items": [
+        {
+          "kind": "checkbox",
+          "id": "showSensitive",
+          "labelKey": "settings.privacy",
+          "descriptionKey": "settings.privacy_hint",
+          "default": false,
+          "adapter": "showSensitive"
+        }
+      ]
+    }
+  }
+}

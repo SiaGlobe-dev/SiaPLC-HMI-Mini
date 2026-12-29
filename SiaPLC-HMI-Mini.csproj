@@ -14,9 +14,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>SiaPLC-HMI-Mini — отдельный редактор панели оператора: panel.json и библиотека виджетов</Description>
     <FileDescription>SiaPLC-HMI-Mini — редактор панели оператора</FileDescription>
-    <Version>0.1.102</Version>
-    <FileVersion>0.1.102</FileVersion>
-    <AssemblyVersion>0.1.102</AssemblyVersion>
+    <Version>0.1.106</Version>
+    <FileVersion>0.1.106</FileVersion>
+    <AssemblyVersion>0.1.106</AssemblyVersion>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -44,12 +44,19 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Общая штатная оболочка, настройки и темы SiaGlobe.UI.Kit. -->
+    <ProjectReference Include="..\..\SiaKitsLab\Kits\SiaGlobe.UI.Kit\SiaGlobe.UI.Kit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
   </ItemGroup>
 
   <ItemGroup>
     <None Include="web\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="Standards\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="ui.manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="lang-kit\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,13 +68,12 @@
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UiLocalizer.cs" Link="Linked\UiLocalizer.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UserStandard.cs" Link="Linked\UserStandard.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Models\ThemeSpec.cs" Link="Linked\ThemeSpec.cs" />
-    <Compile Include="..\SiaPLC-FBD-Mini\Services\ThemeManager.cs" Link="Linked\ThemeManager.cs" />
+    <Compile Include="..\SiaPLC-FBD-Mini\Services\KitThemeAdapter.cs" Link="Linked\KitThemeAdapter.cs" />
+    <Compile Include="..\SiaPLC-FBD-Mini\Services\KitUiBridge.cs" Link="Linked\KitUiBridge.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\ChromeOptions.cs" Link="Linked\ChromeOptions.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\ChromeWindow.cs" Link="Linked\ChromeWindow.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\PanelSwitch.cs" Link="Linked\PanelSwitch.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Controls\IChromeInteractive.cs" Link="Linked\IChromeInteractive.cs" />
-    <Compile Include="..\SiaPLC-FBD-Mini\Controls\ThemeCard.cs" Link="Linked\ThemeCard.cs" />
-    <Compile Include="..\SiaPLC-FBD-Mini\Controls\WindowChrome.cs" Link="Linked\WindowChrome.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UiSettings.cs" Link="Linked\UiSettings.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Views\SettingsWindow.cs" Link="Linked\SettingsWindow.cs" />
     <Compile Include="..\SiaPLC-FBD-Mini\Services\UpdateCheck.cs" Link="Linked\UpdateCheck.cs" />

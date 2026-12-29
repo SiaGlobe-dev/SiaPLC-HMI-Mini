@@ -8,19 +8,19 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
 }
 
 .card {
-  --acc: #39d0c2;
+  --acc: var(--sia-ok, #39d0c2);
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   padding: 9px 12px 10px;
-  border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  border-radius: var(--aud-radius, 14px);
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -28,8 +28,8 @@ body {
 }
 
 .card.on {
-  border-color: #215b59;
-  background: linear-gradient(160deg, #10262c, #101a2b 65%);
+  border-color: var(--sia-ok, #215b59);
+  background: linear-gradient(160deg, var(--sia-ok-soft, #10262c), var(--sia-card, #101a2b) 65%);
 }
 
 .head {
@@ -57,9 +57,9 @@ body {
   letter-spacing: 0.07em;
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  background: rgba(148, 163, 184, 0.08);
-  color: #a9b8d4;
+  border: 1px solid color-mix(in srgb, var(--sia-muted, #94a3b8) 30%, transparent);
+  background: color-mix(in srgb, var(--sia-muted, #94a3b8) 8%, transparent);
+  color: var(--sia-muted, #a9b8d4);
   transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
@@ -67,7 +67,7 @@ body {
   background: var(--acc);
   border-color: var(--acc);
   color: #04201c;
-  box-shadow: 0 0 14px rgba(57, 208, 194, 0.45);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--acc) 45%, transparent);
 }
 
 .stage {
@@ -86,6 +86,8 @@ body {
   overflow: hidden;
 }
 
+#pglow stop { stop-color: var(--acc, #39d0c2); }
+
 .glow {
   opacity: 0;
   transition: opacity 0.4s;
@@ -97,49 +99,49 @@ body {
 }
 
 .pipe {
-  fill: #182640;
-  stroke: #2b3d61;
+  fill: var(--sia-panel, #182640);
+  stroke: var(--sia-border, #2b3d61);
   stroke-width: 1.4;
   transition: stroke 0.3s;
 }
 
 .flange {
-  fill: #22314c;
-  stroke: #33496f;
+  fill: var(--sia-track, #22314c);
+  stroke: var(--sia-border, #33496f);
   stroke-width: 1.2;
   transition: stroke 0.3s;
 }
 
 .casing {
-  fill: #142036;
-  stroke: #33496f;
+  fill: var(--sia-panel, #142036);
+  stroke: var(--sia-border, #33496f);
   stroke-width: 1.8;
   transition: stroke 0.3s, fill 0.3s;
 }
 
 .ring {
-  fill: #0e192c;
-  stroke: #243553;
+  fill: var(--sia-card, #0e192c);
+  stroke: var(--sia-border, #243553);
   stroke-width: 1.4;
   transition: stroke 0.3s;
 }
 
 .imp path {
-  fill: #4d6688;
-  stroke: #3a5174;
+  fill: var(--sia-muted, #4d6688);
+  stroke: var(--sia-border, #3a5174);
   stroke-width: 0.8;
   transition: fill 0.3s, stroke 0.3s;
 }
 
 .hub {
-  fill: #243553;
-  stroke: #6c7f9f;
+  fill: var(--sia-track, #243553);
+  stroke: var(--sia-muted, #6c7f9f);
   stroke-width: 1.4;
   transition: fill 0.3s, stroke 0.3s;
 }
 
 .bolt {
-  fill: #3d5274;
+  fill: var(--sia-muted, #3d5274);
   transition: fill 0.3s;
 }
 
@@ -168,13 +170,13 @@ body {
   animation: flow var(--spin, 1.8s) linear infinite;
 }
 
-.card.on .casing { stroke: #2d8c86; fill: #132731; }
-.card.on .ring { stroke: #215b59; }
-.card.on .pipe { stroke: #215b59; }
-.card.on .flange { stroke: #2d8c86; }
-.card.on .imp path { fill: var(--acc); stroke: #b8fff7; }
-.card.on .hub { fill: #0f3b39; stroke: #b8fff7; }
-.card.on .bolt { fill: #39d0c2; }
+.card.on .casing { stroke: var(--sia-ok, #2d8c86); fill: var(--sia-ok-soft, #132731); }
+.card.on .ring { stroke: var(--sia-ok, #215b59); }
+.card.on .pipe { stroke: var(--sia-ok, #215b59); }
+.card.on .flange { stroke: var(--sia-ok, #2d8c86); }
+.card.on .imp path { fill: var(--acc); stroke: var(--sia-text, #b8fff7); }
+.card.on .hub { fill: var(--sia-ok-soft, #0f3b39); stroke: var(--sia-text, #b8fff7); }
+.card.on .bolt { fill: var(--acc, #39d0c2); }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
@@ -200,8 +202,8 @@ body {
   font-weight: 800;
   font-size: 15px;
   line-height: 1;
-  color: #ffd166;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  color: var(--sia-text, #ffd166);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .readout[hidden] { display: none; }
@@ -209,5 +211,5 @@ body {
 .readout .unit {
   font-size: 11px;
   font-weight: 700;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
 }

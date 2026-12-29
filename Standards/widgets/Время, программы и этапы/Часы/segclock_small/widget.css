@@ -9,7 +9,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
    Без неё вокруг цифр просвечивал белый холст встроенного кадра. */
 #wb { width: 100%; height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
   overflow: hidden; background: var(--sia-card, #101a2b); border: 1px solid var(--sia-border, #1e2f4d);
-  border-radius: 12px; }
+  border-radius: var(--aud-radius, 12px); }
 #wb .seg-wrap { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center;
   gap: calc(var(--seg-w, 46px) * .20); width: max-content; max-width: 100%; margin: 0 auto; }
 #wb .seg-wrap > .seg-display { flex: 0 0 auto; }
@@ -19,9 +19,10 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0f
 .seg-wrap { display: block; text-align: center; }
 .seg-display { display: inline-flex; max-width: 100%; box-sizing: border-box;
   gap: calc(var(--seg-w, 46px) * .20); justify-content: center; align-items: center;
-  padding: 8px 12px; background: #0b1220; border: 1px solid #2b3d61; border-radius: 12px; }
+  padding: 8px 12px; background: var(--sia-panel, #0b1220); border: 1px solid var(--sia-border, #2b3d61);
+  border-radius: var(--aud-radius-sm, 12px); }
 .seg-digit { position: relative; flex: 0 1 auto; min-width: 0; width: var(--seg-w, 46px); height: var(--seg-h, 78px); }
-.seg-bar { position: absolute; background: #232c44; opacity: .55; transition: background 80ms linear, opacity 80ms linear; }
+.seg-bar { position: absolute; background: color-mix(in srgb, var(--sia-muted, #232c44) 28%, var(--sia-track, #232c44)); opacity: .55; transition: background 80ms linear, opacity 80ms linear; }
 .seg-bar.on { background: var(--seg-color, #ffd166); opacity: 1; box-shadow: 0 0 8px var(--seg-color, #ffd166); }
 /* Геометрия сегментов — как в эталоне «7 сег Часы (полные)»: фаски clip-path */
 .seg-a, .seg-g, .seg-d { left: 14%; width: 72%; height: 8.9%; clip-path: polygon(0 50%, 11.1% 0, 77.8% 0, 100% 50%, 77.8% 100%, 11.1% 100%); }

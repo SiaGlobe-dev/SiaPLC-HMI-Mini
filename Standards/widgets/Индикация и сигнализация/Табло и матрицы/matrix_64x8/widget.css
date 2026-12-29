@@ -10,7 +10,7 @@ body {
   box-sizing: border-box;
   overflow: hidden;
   padding: 4px;
-  color: #f8fafc;
+  color: var(--sia-text, #f8fafc);
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -25,14 +25,14 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid #263244;
+  border: 1px solid var(--sia-border, #263244);
   border-radius: 14px;
-  background: #0b1018;
+  background: var(--sia-card, #0b1018);
 }
 
 .matrix-title {
   min-height: 22px;
-  color: #f8fafc;
+  color: var(--sia-text, #f8fafc);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.2;
@@ -43,6 +43,7 @@ body {
   white-space: nowrap;
 }
 
+/* Физическая LED-матрица остаётся тёмной в любой теме; тема меняет рамку и подпись. */
 .matrix-frame {
   box-sizing: border-box;
   width: 100%;
@@ -90,11 +91,4 @@ body {
   border-color: rgba(255, 142, 135, 0.92);
   background: #ff453a;
   box-shadow: 0 0 3px rgba(255, 69, 58, 0.9), 0 0 8px rgba(255, 69, 58, 0.65);
-}
-
-@media (prefers-color-scheme: light) {
-  .matrix-card {
-    border-color: #475569;
-    background: #111827;
-  }
 }

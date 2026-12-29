@@ -1584,6 +1584,37 @@ public sealed class HmiDemoBackend
     {
         var defaultValues = ParseObject(DefaultValuesJson);
         var defaultSettings = ParseObject(DefaultSettingsJson);
+        // settings.json хранит часы вложенным блоком clock, а HMI-виджеты и плата
+        // читают плоские ключи showSeconds/secondsSmall/.../clockBrightness.
+        // Переносим их в демо-состояние до фиксации BaseValueKeys: тогда в режиме
+        // управления тумблеры, слайдер и выбор формата получают живые значения,
+        // а не остаются серыми из-за отсутствующих ключей.
+        if (defaultSettings["clock"] is JsonObject clockDefaults)
+        {
+            foreach (var pair in clockDefaults)
+            {
+                if (pair.Value is null) continue;
+                var flatKey = pair.Key == "brightness" ? "clockBrightness" : pair.Key;
+                JsonNode? flatValue = pair.Value.DeepClone();
+                if (pair.Key == "dateFormat"
+                    && flatValue is JsonValue formatValue
+                    && formatValue.TryGetValue<string>(out var formatName))
+                {
+                    int index = formatName.Trim() switch
+                    {
+                        "date_word" => 0,
+                        "date_dot" => 1,
+                        "date_space" => 2,
+                        "weekday" => 3,
+                        "weekday_short" => 4,
+                        _ => -1
+                    };
+                    if (index < 0) continue;
+                    flatValue = JsonValue.Create(index);
+                }
+                defaultValues[flatKey] = flatValue;
+            }
+        }
         var state = new CaseState(caseId.Trim())
         {
             Device = _device,

@@ -1,6 +1,6 @@
 /* MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT */
 html, body { height: 100%; margin: 0; background: transparent; }
-body { font-family: "Segoe UI", Arial, sans-serif; color: #e8f0ff; overflow: hidden; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: var(--sia-text, #e8f0ff); overflow: hidden; }
 
 .text-widget {
   box-sizing: border-box;
@@ -27,7 +27,7 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e8f0ff; overflow: hid
   line-height: 1.22;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow-wrap: anywhere;
 }
 
@@ -35,11 +35,11 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #e8f0ff; overflow: hid
 .text-widget[data-size="lg"] .text-value { font-size: 26px; line-height: 1.18; }
 .text-widget[data-size="xl"] .text-value { font-size: 34px; line-height: 1.12; letter-spacing: -0.01em; }
 
-.text-widget[data-tone="muted"] .text-value { color: #8fa3c8; }
-.text-widget[data-tone="accent"] .text-value { color: #38bdf8; }
-.text-widget[data-tone="ok"] .text-value { color: #34d399; }
-.text-widget[data-tone="warn"] .text-value { color: #fbbf24; }
-.text-widget[data-tone="bad"] .text-value { color: #fb7185; }
+.text-widget[data-tone="muted"] .text-value { color: var(--sia-muted, #8fa3c8); }
+.text-widget[data-tone="accent"] .text-value { color: var(--sia-accent, #38bdf8); }
+.text-widget[data-tone="ok"] .text-value { color: var(--sia-ok, #34d399); }
+.text-widget[data-tone="warn"] .text-value { color: var(--sia-warn, #fbbf24); }
+.text-widget[data-tone="bad"] .text-value { color: var(--sia-bad, #fb7185); }
 
 /* Пустой placeholder: не выдумываем текст, показываем нейтральное тире. */
 .text-widget[data-state="empty"] .text-value::before { content: "—"; opacity: 0.35; }

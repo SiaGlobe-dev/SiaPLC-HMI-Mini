@@ -44,6 +44,8 @@ body { font-family: var(--aud-font, "Segoe UI", system-ui, sans-serif); color: v
   font-size: clamp(9px, 2.7cqw, 12px);
   font-weight: 700;
   color: var(--sia-accent, #38bdf8);
+  /* На светлых темах чистый акцент слишком бледный для мелкой подписи. */
+  color: color-mix(in srgb, var(--sia-accent, #38bdf8) 72%, var(--sia-text, #e8eefb));
 }
 
 .theme-grid {
@@ -65,7 +67,7 @@ body { font-family: var(--aud-font, "Segoe UI", system-ui, sans-serif); color: v
   padding: 4px clamp(6px, 2.2cqw, 10px);
   border: 1px solid var(--sia-border, #1e2f4d);
   border-radius: var(--aud-radius-sm, 8px);
-  background: var(--sia-panel, #0d1626);
+  background: var(--sia-panel, var(--panel-alt, #0d1626));
   color: var(--sia-text, #e8eefb);
   font: inherit;
   font-size: clamp(10px, 3.2cqw, 13px);
@@ -73,9 +75,12 @@ body { font-family: var(--aud-font, "Segoe UI", system-ui, sans-serif); color: v
   line-height: 1.1;
   text-align: left;
   cursor: pointer;
-  transition: border-color .15s, box-shadow .15s, transform .1s;
+  transition: border-color .15s, box-shadow .15s, transform .1s, background .15s;
 }
-.theme-option:hover { border-color: var(--sia-accent, #38bdf8); }
+.theme-option:hover {
+  border-color: var(--sia-accent, #38bdf8);
+  background: var(--sia-heat-soft, #0f2238);
+}
 .theme-option:active { transform: translateY(1px); }
 .theme-option:focus-visible { outline: 2px solid var(--sia-accent, #38bdf8); outline-offset: 1px; }
 .theme-option[aria-pressed="true"] {
@@ -83,7 +88,7 @@ body { font-family: var(--aud-font, "Segoe UI", system-ui, sans-serif); color: v
   box-shadow: inset 0 0 0 1px var(--sia-accent, #38bdf8);
   background: var(--sia-heat-soft, var(--sia-card, #101a2b));
 }
-.theme-option[aria-pressed="true"] .theme-label { color: var(--sia-accent, #38bdf8); }
+.theme-option[aria-pressed="true"] .theme-label { color: var(--sia-text, #e8eefb); }
 
 .theme-swatch {
   position: relative;

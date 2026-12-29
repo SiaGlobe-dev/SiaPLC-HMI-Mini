@@ -2,7 +2,7 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  background: #0e1424;
+  background: var(--bg, #0e1424);
 }
 
 body {
@@ -10,7 +10,7 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  color: #e6eefc;
+  color: var(--sia-text, #e6eefc);
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -25,9 +25,9 @@ body.no-background {
   width: min(620px, 94vw);
   max-height: 96vh;
   border-radius: 16px;
-  border: 1px solid #243247;
-  background: radial-gradient(circle at 50% 0%, #16202f, #0b1220 78%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--sia-border, #243247);
+  background: var(--sia-card, radial-gradient(circle at 50% 0%, #16202f, #0b1220 78%));
+  box-shadow: var(--aud-shadow, 0 10px 24px rgba(0, 0, 0, 0.34));
   overflow: hidden;
 }
 
@@ -45,7 +45,7 @@ body.no-background {
   justify-content: space-between;
   gap: 12px;
   padding: 11px 14px;
-  border-bottom: 1px solid #1a2740;
+  border-bottom: 1px solid var(--sia-border, #1a2740);
 }
 
 .settings-title {
@@ -57,7 +57,7 @@ body.no-background {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
 }
 
 .settings-body {
@@ -77,7 +77,7 @@ body.no-background {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
 }
 
 .settings-field {
@@ -90,7 +90,7 @@ body.no-background {
 
 .settings-field label {
   font-size: 11.5px;
-  color: #b7c7e2;
+  color: var(--sia-text, #b7c7e2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -101,10 +101,10 @@ body.no-background {
   width: 100%;
   box-sizing: border-box;
   padding: 5px 8px;
-  border: 1px solid #2a3d5e;
+  border: 1px solid var(--sia-border, #2a3d5e);
   border-radius: 7px;
-  background: #0b1220;
-  color: #e6eefc;
+  background: var(--sia-panel, var(--panel-alt, #0b1220));
+  color: var(--sia-text, #e6eefc);
   font-size: 12px;
   font-family: inherit;
 }
@@ -112,33 +112,33 @@ body.no-background {
 .settings-field input:focus,
 .settings-field select:focus {
   outline: none;
-  border-color: #38bdf8;
+  border-color: var(--sia-accent, #38bdf8);
 }
 
 .settings-field input[type="checkbox"] {
   width: 18px;
   height: 18px;
   justify-self: start;
-  accent-color: #2563eb;
+  accent-color: var(--sia-accent, #2563eb);
 }
 
 .settings-field .settings-hint {
   grid-column: 1 / -1;
   margin-top: -3px;
   font-size: 9.5px;
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
 }
 
 .settings-empty {
   padding: 18px 14px;
   text-align: center;
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
   font-size: 12px;
 }
 
 .settings-unit {
   font-size: 10.5px;
-  color: #6f86aa;
+  color: var(--sia-muted, #6f86aa);
   min-width: 20px;
 }
 
@@ -148,30 +148,30 @@ body.no-background {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px 12px;
-  border-top: 1px solid #1a2740;
+  border-top: 1px solid var(--sia-border, #1a2740);
 }
 
 .settings-status {
   font-size: 10.5px;
-  color: #8ea3c2;
+  color: var(--sia-muted, #8ea3c2);
 }
 
-.settings-status.ok { color: #34d399; }
-.settings-status.bad { color: #ff7b7b; }
+.settings-status.ok { color: var(--sia-ok, #34d399); }
+.settings-status.bad { color: var(--sia-bad, #ff7b7b); }
 
 .settings-save {
   padding: 7px 14px;
-  border: 1px solid #1d4ed8;
+  border: 1px solid var(--aud-primary-border, #1d4ed8);
   border-radius: 9px;
-  background: #1d4ed8;
-  color: #fff;
+  background: var(--aud-primary-bg, #1d4ed8);
+  color: var(--aud-primary-fg, #fff);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .settings-save:hover {
-  background: #2563eb;
+  background: var(--sia-accent, #2563eb);
 }
 
 .settings-save:disabled {

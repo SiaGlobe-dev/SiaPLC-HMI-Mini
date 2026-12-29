@@ -1,0 +1,64 @@
+{
+  "license": "MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru",
+  "id": "weather_icon",
+  "name": "Погода (иконка по коду)",
+  "category": "Индикация и сигнализация",
+  "group": "Лампы и состояния",
+  "purpose": "Показывает одну иконку погоды по числовой команде 1…14: контур SiaPogoda или авторский эмодзи.",
+  "how": "Число команды задаёт виджет-источник (например, hmi.weather_icon или выход CTU). В наборе SiaPogoda — 12 штатных контурных иконок и 2 добавленных контура; в наборе «Мои» — 10 эмодзи из черновика и 4 добавленных.",
+  "hint": "Подай на вход value команду 10 — покажется гроза; 0 или число вне 1…14 — состояние «нет команды».",
+  "version": "1.0.0",
+  "display": [
+    "indicator",
+    "number"
+  ],
+  "params": {
+    "title": "ПОГОДА",
+    "command": 10,
+    "iconSet": "pogoda",
+    "showName": true,
+    "card": true,
+    "bind": ""
+  },
+  "bindings": [
+    {
+      "tag": "bind",
+      "direction": "read",
+      "type": "number"
+    }
+  ],
+  "events": [],
+  "files": [
+    "widget.html",
+    "widget.js",
+    "widget.css"
+  ],
+  "demo": {
+    "type": "weather_icon",
+    "title": "ПОГОДА",
+    "command": 10,
+    "iconSet": "pogoda",
+    "showName": true,
+    "card": true
+  },
+  "sizes": {
+    "tablet": {
+      "w": 3,
+      "h": 3
+    },
+    "phone": {
+      "w": 2,
+      "h": 3
+    }
+  },
+  "minSize": {
+    "w": 2,
+    "h": 2
+  },
+  "sizesVersion": 2,
+  "phoneRows": 3,
+  "standard": "2.0",
+  "status": "ready",
+  "author": "Elena Me · https://vk.ru/siaplc",
+  "company": "SiaGlobe · https://siaplc.ru"
+}

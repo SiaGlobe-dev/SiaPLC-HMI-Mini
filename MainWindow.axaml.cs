@@ -54,6 +54,13 @@ public partial class MainWindow : ChromeWindow
     public MainWindow()
     {
         InitializeComponent();
+        // Шапка и подвал — SiaGlobe.UI.Kit, как в SiaBlank: дискетка, языки
+        // списком, темы списком, иконки действий только из канона ICON-NNN.
+        EnableKitShellHeader();
+        StatusFooter.IsVisible = false;
+        SetHeaderRight(new SiaGlobe.UI.Kit.Controls.SiaPrivacyToggle(Runtime));
+        KitUi.CommandHandler = ExecuteKitCommand;
+        Runtime.Changed += OnKitStateChanged;
 
         // Основная форма — прямоугольная, с тонкой акцентной рамкой и штатным
         // изменением размера за край/угол, как в SiaPLC-FBD-Mini и SiaAI-Status.
@@ -67,7 +74,8 @@ public partial class MainWindow : ChromeWindow
         _port = config["port"]?.GetValue<int>() ?? 48902;
         _case = config["case"]?.GetValue<string>()?.Trim() ?? string.Empty;
         _atlasPort = config["atlas_port"]?.GetValue<int>() ?? 48812;
-        _themeId = HmiThemeCatalog.Find(config["theme"]?.GetValue<string>()).Id;
+        // Источник состояния — ui-kit.json; config хранит только прикладные настройки.
+        _themeId = Runtime?.State.ThemeId ?? HmiThemeCatalog.Find(config["theme"]?.GetValue<string>()).Id;
 
         // Из SiaPLC-FBD-Mini панель открывается с --case <id> и --projects <папка проектов>:
         // показываем именно её и берём проекты из фактической папки запустившего FBD,
@@ -92,6 +100,8 @@ public partial class MainWindow : ChromeWindow
         }
 
         Loc.Init(_root);
+        if (Runtime is not null && !string.Equals(Loc.Language, Runtime.State.Language, StringComparison.OrdinalIgnoreCase))
+            Loc.SetLanguage(_root, Runtime.State.Language);
         ConfigurePanel();
         ApplyKitLook(UiSettingsStore.Current);
         BuildFooter();
@@ -173,6 +183,36 @@ public partial class MainWindow : ChromeWindow
             Log("окно: подгонка под экран не удалась — " + ex.Message);
         }
     }
+
+    /// <summary>Команды канонических кнопок шапки SiaGlobe.UI.Kit.</summary>
+    private string? ExecuteKitCommand(string command)
+    {
+        switch (command)
+        {
+            case "hmi.save": SavePanel(); break;
+            case "hmi.reload": ReloadEditor(); break;
+            case "hmi.extra": ToggleMoreSettings(); break;
+            case "hmi.help": OpenAtlasInBrowser(); break;
+            case "hmi.bottom": ToggleBottomEdge(); break;
+            case "updates.check": RunSiaUpdater(); break;
+        }
+        return null;
+    }
+
+    /// <summary>Тема, язык и приватность меняются в шапке Kit — сразу применяем их ко всему редактору.</summary>
+    private void OnKitStateChanged() => Dispatcher.UIThread.Post(() =>
+    {
+        try
+        {
+            if (Runtime is null) return;
+            string theme = Runtime.State.ThemeId;
+            string language = Runtime.State.Language;
+            if (!string.Equals(_themeId, theme, StringComparison.OrdinalIgnoreCase)) ApplyHmiTheme(theme);
+            if (!string.Equals(Loc.Language, language, StringComparison.OrdinalIgnoreCase)) ChangeLanguage(language);
+            if (WebHost is not null && WebHost.IsReady) WebHost.Source = EditorUrl(_case, DateTime.Now.Ticks);
+        }
+        catch (Exception ex) { Log("Kit state: " + ex.Message); }
+    });
 
     // ── панель окна ────────────────────────────────────────────────────────
     private void ConfigurePanel()
@@ -1041,6 +1081,9 @@ public partial class MainWindow : ChromeWindow
             query.Add("case=" + Uri.EscapeDataString(caseId));
         }
         if (reloadToken != 0) query.Add("v=" + reloadToken);
+        bool showSensitive = Runtime?.GetOptionValue("showSensitive") is System.Text.Json.Nodes.JsonValue choice
+            && choice.TryGetValue<bool>(out bool allowed) && allowed;
+        if (!showSensitive) query.Add("privacy=1");
         int noticeSeconds = Math.Clamp(UiSettingsStore.Current.NoticeSeconds,
             UiSettings.NoticeSecondsMin, UiSettings.NoticeSecondsMax);
         query.Add("notice=" + noticeSeconds);

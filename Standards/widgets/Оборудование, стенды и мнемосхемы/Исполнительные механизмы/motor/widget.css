@@ -8,19 +8,19 @@ html, body {
 
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  color: #e8f0ff;
+  color: var(--sia-text, #e8f0ff);
   overflow: hidden;
 }
 
 .card {
-  --acc: #69b7ff;
+  --acc: var(--sia-accent, #69b7ff);
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   padding: 9px 12px 10px;
   border-radius: 14px;
-  background: #101a2b;
-  border: 1px solid #1e2f4d;
+  background: var(--sia-card, #101a2b);
+  border: 1px solid var(--sia-border, #1e2f4d);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -28,8 +28,8 @@ body {
 }
 
 .card.on {
-  border-color: #2c4f78;
-  background: linear-gradient(160deg, #14223a, #101a2b 65%);
+  border-color: var(--sia-accent, #2c4f78);
+  background: var(--sia-card, linear-gradient(160deg, #14223a, #101a2b 65%));
 }
 
 .head {
@@ -57,17 +57,17 @@ body {
   letter-spacing: 0.07em;
   padding: 3px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  background: rgba(148, 163, 184, 0.08);
-  color: #a9b8d4;
+  border: 1px solid var(--sia-border, rgba(148, 163, 184, 0.3));
+  background: var(--sia-panel, rgba(148, 163, 184, 0.08));
+  color: var(--sia-muted, #a9b8d4);
   transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .card.on .state {
-  background: var(--acc);
-  border-color: var(--acc);
+  background: var(--acc, #69b7ff);
+  border-color: var(--acc, #69b7ff);
   color: #06121f;
-  box-shadow: 0 0 14px rgba(105, 183, 255, 0.45);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--acc, #69b7ff) 45%, transparent);
 }
 
 .stage {
@@ -97,35 +97,35 @@ body {
 }
 
 .tbox {
-  fill: #1c2c47;
-  stroke: #2f4268;
+  fill: var(--sia-panel, #1c2c47);
+  stroke: var(--sia-muted, #2f4268);
   stroke-width: 1.4;
   transition: stroke 0.3s;
 }
 
 .base {
-  fill: #1a2740;
-  stroke: #2b3d61;
+  fill: var(--sia-panel, #1a2740);
+  stroke: var(--sia-muted, #2b3d61);
   stroke-width: 1.2;
 }
 
 .body {
-  fill: #16233a;
-  stroke: #33496f;
+  fill: var(--sia-panel, #16233a);
+  stroke: var(--sia-muted, #33496f);
   stroke-width: 1.8;
   transition: stroke 0.3s, fill 0.3s;
 }
 
 .fins line {
-  stroke: #263a5c;
+  stroke: var(--sia-muted, #263a5c);
   stroke-width: 2;
   stroke-linecap: round;
   transition: stroke 0.3s;
 }
 
 .plate {
-  fill: #0e1729;
-  stroke: #2f4268;
+  fill: var(--sia-card, #0e1729);
+  stroke: var(--sia-muted, #2f4268);
   stroke-width: 1.2;
 }
 
@@ -133,40 +133,40 @@ body {
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
   font-weight: 800;
-  fill: #7f9bc4;
+  fill: var(--sia-text, #7f9bc4);
   transition: fill 0.3s;
 }
 
 .shaft {
-  fill: #6c7f9f;
+  fill: var(--sia-muted, #6c7f9f);
   transition: fill 0.3s;
 }
 
 .coupling {
-  fill: #22314c;
-  stroke: #4a6088;
+  fill: var(--sia-panel, #22314c);
+  stroke: var(--sia-muted, #4a6088);
   stroke-width: 1.6;
   transition: stroke 0.3s, fill 0.3s;
 }
 
 .guard {
-  fill: rgba(10, 18, 32, 0.55);
-  stroke: #33496f;
+  fill: var(--sia-track, rgba(10, 18, 32, 0.55));
+  stroke: var(--sia-muted, #33496f);
   stroke-width: 1.6;
   stroke-dasharray: 4 4;
   transition: stroke 0.3s;
 }
 
 .fan path {
-  fill: #52688c;
-  stroke: #3d5274;
+  fill: var(--sia-muted, #52688c);
+  stroke: var(--sia-border, #3d5274);
   stroke-width: 0.8;
   transition: fill 0.3s, stroke 0.3s;
 }
 
 .fanhub {
-  fill: #2a3d5d;
-  stroke: #6c7f9f;
+  fill: var(--sia-panel, #2a3d5d);
+  stroke: var(--sia-muted, #6c7f9f);
   stroke-width: 1.4;
   transition: fill 0.3s, stroke 0.3s;
 }
@@ -181,15 +181,15 @@ body {
   animation: spin var(--spin, 2.4s) linear infinite;
 }
 
-.card.on .body { stroke: #4b86c9; fill: #182a46; }
-.card.on .fins line { stroke: #3d6ea8; }
-.card.on .tbox { stroke: #4b86c9; }
-.card.on .shaft { fill: #b9d8ff; }
-.card.on .coupling { fill: #2c4f78; stroke: var(--acc); }
-.card.on .guard { stroke: var(--acc); }
-.card.on .fan path { fill: var(--acc); stroke: #bfe2ff; }
-.card.on .fanhub { fill: #16304d; stroke: #bfe2ff; }
-.card.on .glyph { fill: #cfe7ff; }
+.card.on .body { stroke: var(--sia-accent, #4b86c9); fill: var(--sia-card, #182a46); }
+.card.on .fins line { stroke: var(--sia-accent, #3d6ea8); }
+.card.on .tbox { stroke: var(--sia-accent, #4b86c9); }
+.card.on .shaft { fill: var(--sia-accent, #b9d8ff); }
+.card.on .coupling { fill: var(--sia-panel, #2c4f78); stroke: var(--acc, #69b7ff); }
+.card.on .guard { stroke: var(--acc, #69b7ff); }
+.card.on .fan path { fill: var(--acc, #69b7ff); stroke: var(--sia-text, #bfe2ff); }
+.card.on .fanhub { fill: var(--sia-card, #16304d); stroke: var(--sia-text, #bfe2ff); }
+.card.on .glyph { fill: var(--sia-text, #cfe7ff); }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
@@ -211,8 +211,8 @@ body {
   font-weight: 800;
   font-size: 15px;
   line-height: 1;
-  color: #ffd166;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  color: var(--sia-warn, #ffd166);
+  text-shadow: 0 1px 2px color-mix(in srgb, var(--sia-bg, #000) 60%, transparent);
 }
 
 .readout[hidden] { display: none; }
@@ -220,5 +220,5 @@ body {
 .readout .unit {
   font-size: 11px;
   font-weight: 700;
-  color: #8fa3c8;
+  color: var(--sia-muted, #8fa3c8);
 }

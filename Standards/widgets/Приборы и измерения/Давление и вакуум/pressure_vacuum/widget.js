@@ -101,7 +101,7 @@ function siaWidgetJsonFetch() {
       g.setAttribute("transform","rotate("+(-125+f*250).toFixed(2)+" "+cx+" "+cy+")");
       var dec=num(cfg.decimals,1); dec=Math.max(0,Math.min(3,Math.round(dec)));
       dv.textContent=((v>=0)?"+":"")+v.toFixed(dec);
-      dv.style.color=(v<0)?"#7dd3fc":(v>warnHigh)?"#f87171":"#e2e8f0";
+      dv.style.color=(v<0)?"color-mix(in srgb, var(--sia-accent, #7dd3fc) 55%, var(--sia-text, #7dd3fc))":(v>warnHigh)?"color-mix(in srgb, var(--sia-bad, #f87171) 55%, var(--sia-text, #f87171))":"var(--sia-text, #e2e8f0)";
       uv.textContent = cfg.unit!=null?cfg.unit:"бар";
       var unit2 = cfg.unit2!=null?cfg.unit2:"МПа";
       var m2=v/10; sub.textContent=((m2>=0)?"+":"-")+Math.abs(m2).toFixed(2)+" "+unit2;
