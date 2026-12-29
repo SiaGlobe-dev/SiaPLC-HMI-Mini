@@ -58,7 +58,6 @@ public partial class MainWindow : ChromeWindow
         // списком, темы списком, иконки действий только из канона ICON-NNN.
         EnableKitShellHeader();
         StatusFooter.IsVisible = false;
-        SetHeaderRight(new SiaGlobe.UI.Kit.Controls.SiaPrivacyToggle(Runtime));
         KitUi.CommandHandler = ExecuteKitCommand;
         Runtime.Changed += OnKitStateChanged;
 
@@ -199,7 +198,7 @@ public partial class MainWindow : ChromeWindow
         return null;
     }
 
-    /// <summary>Тема, язык и приватность меняются в шапке Kit — сразу применяем их ко всему редактору.</summary>
+    /// <summary>Тема и язык меняются в шапке Kit — сразу применяем их ко всему редактору.</summary>
     private void OnKitStateChanged() => Dispatcher.UIThread.Post(() =>
     {
         try
@@ -1101,12 +1100,12 @@ public partial class MainWindow : ChromeWindow
             query.Add("case=" + Uri.EscapeDataString(caseId));
         }
         if (reloadToken != 0) query.Add("v=" + reloadToken);
-        bool showSensitive = Runtime?.GetOptionValue("showSensitive") is System.Text.Json.Nodes.JsonValue choice
-            && choice.TryGetValue<bool>(out bool allowed) && allowed;
-        if (!showSensitive) query.Add("privacy=1");
         int noticeSeconds = Math.Clamp(UiSettingsStore.Current.NoticeSeconds,
             UiSettings.NoticeSecondsMin, UiSettings.NoticeSecondsMax);
         query.Add("notice=" + noticeSeconds);
+        int fitExtraPercent = Math.Clamp(UiSettingsStore.Current.FitExtraZoomPercent,
+            UiSettings.FitExtraZoomMin, UiSettings.FitExtraZoomMax);
+        if (fitExtraPercent > 0) query.Add("fitExtra=" + fitExtraPercent);
         return url + "?" + string.Join("&", query);
     }
 
@@ -1170,11 +1169,26 @@ public partial class MainWindow : ChromeWindow
         }
     }
 
-    /// <summary>Кнопка «?» и F1: открыть живой SiaPLC-Atlas в браузере по LAN-IP, как в FBD.</summary>
+    /// <summary>
+    /// Кнопка «?» и F1: по умолчанию открыть онлайн-Атлас, как в FBD.
+    /// Локальный SiaPLC-Atlas открывается только при включённом тумблере в настройках.
+    /// </summary>
     private async void OpenAtlasInBrowser()
     {
         try
         {
+            if (!UiSettingsStore.Current.UseLocalAtlas)
+            {
+                if (!AtlasLink.TryOpenInBrowser(AtlasLink.OnlineUrl, out var onlineError))
+                {
+                    FooterStatus.Text = "Не удалось открыть браузер для SiaPLC-Atlas";
+                    Log("атлас: онлайн-браузер не открылся — " + onlineError);
+                    return;
+                }
+                FooterStatus.Text = "SiaPLC-Atlas открыт в браузере";
+                Log("атлас: онлайн открыт в браузере — " + AtlasLink.OnlineUrl);
+                return;
+            }
             var url = await AtlasLink.ResolveAsync(_atlasPort);
             if (string.IsNullOrWhiteSpace(url))
             {

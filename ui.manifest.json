@@ -82,11 +82,30 @@
       "items": [
         {
           "kind": "checkbox",
-          "id": "showSensitive",
-          "labelKey": "settings.privacy",
-          "descriptionKey": "settings.privacy_hint",
-          "default": false,
-          "adapter": "showSensitive"
+          "id": "useLocalAtlas",
+          "labelKey": "settings.local_atlas",
+          "descriptionKey": "settings.local_atlas_hint",
+          "default": false
+        },
+        {
+          "kind": "number",
+          "id": "noticeSeconds",
+          "labelKey": "settings.notice_seconds",
+          "descriptionKey": "settings.notice_seconds_hint",
+          "default": 10.0,
+          "min": 1.0,
+          "max": 30.0,
+          "step": 1.0
+        },
+        {
+          "kind": "number",
+          "id": "fitExtraZoomPercent",
+          "labelKey": "settings.fit_extra_zoom",
+          "descriptionKey": "settings.fit_extra_zoom_hint",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 1.0
         }
       ]
     }

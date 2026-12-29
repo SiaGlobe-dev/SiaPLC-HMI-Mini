@@ -26,6 +26,9 @@ const ZOOM_MAX = 3;
 // Поля вокруг холста в прокручиваемом редакторе: те же 16 px, что у «Вписать».
 const SCROLL_GAP = 16;
 const view = { zoom: 1, x: 0, y: 0, fit: true };
+// Дополнительный зум после «Вписать» из «Общих параметров» HMI (0–10 %).
+const fitExtraRaw = Number(new URLSearchParams(window.location.search).get("fitExtra"));
+const fitExtraZoomPercent = Number.isFinite(fitExtraRaw) ? Math.max(0, Math.min(10, Math.round(fitExtraRaw))) : 0;
 let spaceDown = false;
 const PALETTE_MIME = "application/x-sia-hmi-widget";
 
@@ -157,7 +160,7 @@ export function fitDeviceToViewport() {
       (centerEl.clientHeight - 32) / m.height
     );
   }
-  view.zoom = clampZoom(next);
+  view.zoom = clampZoom(next * (1 + fitExtraZoomPercent / 100));
   view.fit = true;
   if (centerEl && isScrollableCanvas(m)) centerEl.scrollTop = 0;
   applyView();
