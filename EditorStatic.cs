@@ -176,7 +176,13 @@ internal static class EditorStatic
         {
             var html = File.ReadAllText(full, System.Text.Encoding.UTF8);
             var currentTheme = ThemeManager.Current.Id;
+            // Размер шрифта оболочки — тот же BaseFontSize ядра, что у селекторов шапки.
+            // Значение подставляется до первой отрисовки, чтобы страница не мигала мелким кеглем.
+            double baseFont = SiaGlobe.UI.Kit.Theming.SiaFontRoles.Body(
+                KitUi.Runtime?.State.FontSize ?? UiSettingsStore.Current.FontSize);
+            string baseFontText = baseFont.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
             html = html.Replace("{{HMI_THEME}}", System.Net.WebUtility.HtmlEncode(currentTheme));
+            html = html.Replace("{{HMI_UI_FONT}}", baseFontText);
             return MiniResponse.File(ContentTypeFor(full), System.Text.Encoding.UTF8.GetBytes(html));
         }
         return MiniResponse.File(ContentTypeFor(full), File.ReadAllBytes(full));

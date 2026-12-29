@@ -8,6 +8,7 @@ import { isEditMode, sendValuesToWidget } from "./runtime.js";
 import { getWebCubes, createWebCube } from "./api.js";
 import { selection, getEffectiveSelection, setSelection } from "./selection.js";
 import { applySettingsUI, frameMap, updateBoxPosition, removeWidget, duplicateWidget, renderAllWidgets } from "./canvas.js";
+import { askConfirm } from "./editor-dialog.js";
 
 let inspectorEl;
 
@@ -719,7 +720,13 @@ export function renderInspector() {
     if (isEditMode()) {
       const actions = document.createElement("div"); actions.className = "actions-row";
       const del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "Удалить выбранные";
-      del.addEventListener("click", () => { if (confirm("Удалить выбранные виджеты (" + effective.length + ")?")) removeWidget(effective.slice()); });
+      del.addEventListener("click", async () => {
+        if (await askConfirm({
+          title: "Удалить выбранные виджеты?",
+          message: "Выбрано виджетов: " + effective.length + ". Они будут удалены с текущей страницы.",
+          confirmLabel: "Удалить"
+        })) removeWidget(effective.slice());
+      });
       actions.append(del);
       inspectorEl.appendChild(actions);
     }
@@ -747,7 +754,13 @@ export function renderInspector() {
     const dup = document.createElement("button"); dup.type = "button"; dup.className = "btn"; dup.textContent = "Дублировать";
     dup.addEventListener("click", () => duplicateWidget(w.id));
     const del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "Удалить";
-    del.addEventListener("click", () => { if (confirm("Удалить виджет «" + w.id + "»?")) removeWidget(w.id); });
+    del.addEventListener("click", async () => {
+      if (await askConfirm({
+        title: "Удалить виджет?",
+        message: "Виджет «" + w.id + "» будет удалён с текущей страницы.",
+        confirmLabel: "Удалить"
+      })) removeWidget(w.id);
+    });
     actions.append(dup, del);
     inspectorEl.appendChild(actions);
 

@@ -1,7 +1,7 @@
 <!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-FBD-Mini (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
 <!-- SiaGlobe © 2026 · Сайт: https://siaplc.ru · Разработчик: Elena Me · https://vk.ru/siaplc · Лицензия: MIT · MANIFEST-FOOTER-MIT -->
 <!DOCTYPE html>
-<html lang="ru" data-hmi-theme="{{HMI_THEME}}">
+<html lang="ru" data-hmi-theme="{{HMI_THEME}}" data-ui-font="{{HMI_UI_FONT}}" style="--ui-fs-base: {{HMI_UI_FONT}}px">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -164,6 +164,21 @@
       <button class="btn beta-ok" id="beta-notice-ok" type="button">Понятно</button>
       <div class="beta-progress" id="beta-notice-progress" role="progressbar" aria-label="До закрытия окна сообщения" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
         <div class="beta-progress-fill" id="beta-notice-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Понятное встроенное окно вместо браузерных prompt/confirm: только вопрос по делу,
+       без технического адреса встроенного сервера в заголовке. -->
+  <div class="editor-dialog-backdrop" id="editor-dialog" hidden>
+    <div class="editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-dialog-title" aria-describedby="editor-dialog-message">
+      <h2 id="editor-dialog-title"></h2>
+      <p class="editor-dialog-message" id="editor-dialog-message"></p>
+      <input class="editor-dialog-input" id="editor-dialog-input" type="text" autocomplete="off" spellcheck="false" aria-labelledby="editor-dialog-title" hidden>
+      <div class="editor-dialog-error" id="editor-dialog-error" role="alert" hidden>Введите название.</div>
+      <div class="editor-dialog-actions">
+        <button class="btn" id="editor-dialog-cancel" type="button">Отмена</button>
+        <button class="btn dialog-primary" id="editor-dialog-ok" type="button">OK</button>
       </div>
     </div>
   </div>

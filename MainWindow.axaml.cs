@@ -498,12 +498,32 @@ public partial class MainWindow : ChromeWindow
 
     private void ApplyKitLook(UiSettings ui)
     {
-        var font = ui.FontSize > 4 ? ui.FontSize : 14;
+        // Единый источник шрифта и масштаба — состояние SiaGlobe.UI.Kit (ui-kit.json),
+        // а не устаревший снимок в ui.json. Ядро держит BaseFontSize в диапазоне 14–32.
+        var state = KitUi.Runtime?.State;
+        var font = SiaGlobe.UI.Kit.Theming.SiaFontRoles.Body(state?.FontSize ?? ui.FontSize);
         FontSize = font;
-        var zoom = ui.Zoom > 0 ? ui.Zoom : 1.0;
+        var zoom = state is not null && state.Zoom > 0.1 ? state.Zoom : (ui.Zoom > 0.1 ? ui.Zoom : 1.0);
         if (WebHost is not null)
         {
             WebHost.ZoomFactor = zoom;
+            if (WebHost.IsReady)
+            {
+                // Тот же font_size сразу уходит в CSS-переменную редактора: панели
+                // пересчитывают кегли и высоты, а холст пульта живёт своей геометрией.
+                string fontText = font.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                try
+                {
+                    _ = WebHost.ExecuteScriptAsync(
+                        "(function(){var h=document.documentElement;if(!h)return;" +
+                        "h.style.setProperty('--ui-fs-base','" + fontText + "px');" +
+                        "h.setAttribute('data-ui-font','" + fontText + "');})()");
+                }
+                catch (Exception ex)
+                {
+                    Log("шрифт оболочки: web-часть не обновлена — " + ex.Message);
+                }
+            }
         }
 
         // Шапка HMI теперь живёт на тех же ресурсах, что шапка FBD-Mini:

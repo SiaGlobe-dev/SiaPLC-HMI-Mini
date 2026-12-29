@@ -22,6 +22,7 @@ import {
 } from "./canvas.js";
 import { initInspector, renderInspector, syncInspectorGeometry } from "./inspector.js";
 import { initHmiTheme, initBetaNotice } from "./theme.js";
+import { askText, askConfirm, showNotice } from "./editor-dialog.js";
 
 // Тема HMI изменилась — сразу отдаём новый признак dark/light виджетам,
 // не пересоздавая iframe и не дожидаясь следующего опроса.
@@ -294,23 +295,33 @@ gridStepInput.addEventListener("change", () => {
 });
 
 if (pageAddBtn) {
-  pageAddBtn.addEventListener("click", () => {
+  pageAddBtn.addEventListener("click", async () => {
     if (!isEditMode()) return;
-    const name = prompt("Название новой страницы:", "Страница " + (getPages().length + 1));
-    if (!name) return;
-    const pg = addPage(name.trim());
+    const name = await askText({
+      title: "Новая страница",
+      message: "Как назвать страницу?",
+      value: "Страница " + (getPages().length + 1),
+      confirmLabel: "Добавить"
+    });
+    if (name === null) return;
+    const pg = addPage(name);
     syncNavMenuItems();
     goToPage(pg.id);
   });
 }
 if (pageRenameBtn) {
-  pageRenameBtn.addEventListener("click", () => {
+  pageRenameBtn.addEventListener("click", async () => {
     if (!isEditMode()) return;
     const active = getActivePage();
     if (!active) return;
-    const name = prompt("Новое название страницы:", active.name);
-    if (!name) return;
-    renamePage(active.id, name.trim());
+    const name = await askText({
+      title: "Переименовать страницу",
+      message: "Введите новое название страницы.",
+      value: active.name,
+      confirmLabel: "Переименовать"
+    });
+    if (name === null) return;
+    renamePage(active.id, name);
     syncNavMenuItems();
     syncNavigationState(panel.activePageId);
     renderPageTabs();
@@ -319,12 +330,22 @@ if (pageRenameBtn) {
   });
 }
 if (pageDeleteBtn) {
-  pageDeleteBtn.addEventListener("click", () => {
+  pageDeleteBtn.addEventListener("click", async () => {
     if (!isEditMode()) return;
-    if (getPages().length <= 1) { alert("Нельзя удалить последнюю страницу."); return; }
+    if (getPages().length <= 1) {
+      await showNotice({
+        title: "Последняя страница",
+        message: "Нельзя удалить последнюю страницу. В панели всегда должна остаться хотя бы одна страница."
+      });
+      return;
+    }
     const active = getActivePage();
     if (!active) return;
-    if (!confirm("Удалить страницу «" + active.name + "»? Её виджеты будут удалены.")) return;
+    if (!await askConfirm({
+      title: "Удалить страницу?",
+      message: "Страница «" + active.name + "» и её виджеты будут удалены.",
+      confirmLabel: "Удалить"
+    })) return;
     deletePage(active.id);
     syncNavMenuItems();
     goToPage(panel.activePageId);
@@ -345,11 +366,15 @@ document.addEventListener("keydown", (event) => {
     document.getElementById("btn-save").click();
   }
 });
-document.getElementById("btn-clear").addEventListener("click", () => {
+document.getElementById("btn-clear").addEventListener("click", async () => {
   if (!isEditMode()) return;
   const active = getActivePage();
   if (!active) return;
-  if (!confirm("Очистить текущую страницу «" + active.name + "»? Закреплённые виджеты останутся.")) return;
+  if (!await askConfirm({
+    title: "Очистить страницу?",
+    message: "Страница «" + active.name + "» будет очищена. Закреплённые виджеты останутся.",
+    confirmLabel: "Очистить"
+  })) return;
   active.widgets = [];
   panel.selectedId = null;
   selection.selectedIds.clear();
@@ -358,15 +383,21 @@ document.getElementById("btn-clear").addEventListener("click", () => {
   savePanel();
 });
 
-document.addEventListener("keydown", (e) => {
+document.addEventListener("keydown", async (e) => {
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
   if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
   if ((e.key === "Delete" || e.key === "Backspace") && isEditMode() && (panel.selectedId || selection.selectedIds.size)) {
     e.preventDefault();
     const ids = getEffectiveSelection();
     if (!ids.length) return;
-    const msg = ids.length > 1 ? ("Удалить выбранные виджеты (" + ids.length + ")?") : ("Удалить виджет «" + ids[0] + "»?");
-    if (confirm(msg)) removeWidget(ids.length > 1 ? ids : ids[0]);
+    const multiple = ids.length > 1;
+    if (await askConfirm({
+      title: multiple ? "Удалить выбранные виджеты?" : "Удалить виджет?",
+      message: multiple
+        ? ("Выбрано виджетов: " + ids.length + ". Они будут удалены с текущей страницы.")
+        : ("Виджет «" + ids[0] + "» будет удалён с текущей страницы."),
+      confirmLabel: "Удалить"
+    })) removeWidget(multiple ? ids : ids[0]);
   }
 });
 
@@ -566,8 +597,10 @@ function placeSettingsPop() {
 function setSettingsOpen(open) {
   if (!settingsPop) return;
   if (open) {
-    placeSettingsPop();
+    // Сначала показать: скрытый [hidden] display:none имеет offsetWidth = 0,
+    // и прежний fallback 286px позиционировал выросшее по шрифту окно за краем.
     settingsPop.hidden = false;
+    placeSettingsPop();
   } else {
     settingsPop.hidden = true;
   }
