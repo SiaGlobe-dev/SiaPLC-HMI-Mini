@@ -38,6 +38,7 @@ const canvas = document.getElementById("canvas");
 const inspector = document.getElementById("inspector");
 const paletteEl = document.getElementById("palette");
 const editModeToggle = document.getElementById("edit-mode-toggle");
+const editModeSwitch = document.getElementById("edit-mode-switch");
 const gridToggle = document.getElementById("grid-toggle");
 const snapToggle = document.getElementById("snap-toggle");
 const gridStepInput = document.getElementById("grid-step");
@@ -259,10 +260,28 @@ if (appearanceSelect) {
   });
 }
 
-// Масштаб: −, %, +, «Вписать в окно». Ctrl + колесо и панорама — в canvas.js.
+// Масштаб: ICON-046, −, %, +. Ctrl + колесо и панорама — в canvas.js.
 document.getElementById("zoom-out")?.addEventListener("click", () => zoomBy(1 / 1.2));
 document.getElementById("zoom-in")?.addEventListener("click", () => zoomBy(1.2));
 document.getElementById("zoom-fit")?.addEventListener("click", () => fitDeviceToViewport());
+
+// Вся плашка режима — одна кнопка (образец 1.html). Меняем тот же checkbox,
+// на change которого завязаны редактор и виджеты; представление обновит applySettingsUI.
+function setEditingFromSwitch(editing) {
+  editModeToggle.checked = editing;
+  editModeToggle.dispatchEvent(new Event("change", { bubbles: true }));
+}
+editModeSwitch?.addEventListener("click", (event) => {
+  // Программный click по самому checkbox (старые тесты/вызовы) уже изменил
+  // checked и пришёл сюда всплытием: второй раз не переключаем.
+  if (event.target === editModeToggle) return;
+  setEditingFromSwitch(!editModeToggle.checked);
+});
+editModeSwitch?.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  event.preventDefault();
+  setEditingFromSwitch(!editModeToggle.checked);
+});
 
 editModeToggle.addEventListener("change", () => {
   panel.settings.editMode = editModeToggle.checked;

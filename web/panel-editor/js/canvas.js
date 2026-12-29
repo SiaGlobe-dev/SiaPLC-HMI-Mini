@@ -101,10 +101,23 @@ export function initCanvas(dom) {
 export function applySettingsUI() {
   ensureValidSettings();
   const step = panel.settings.gridSize;
+  const editing = isEditMode();
   canvasEl.classList.toggle("show-grid", !!panel.settings.grid);
   canvasEl.style.backgroundSize = step + "px " + step + "px";
-  canvasEl.classList.toggle("edit-mode", isEditMode());
-  if (editModeToggle) editModeToggle.checked = isEditMode();
+  canvasEl.classList.toggle("edit-mode", editing);
+  if (editModeToggle) editModeToggle.checked = editing;
+  // Видимая плашка по образцу 1.html. Скрытый checkbox остаётся источником
+  // состояния для виджетов и старого кода; подпись и цвета следуют за ним.
+  const editModeSwitch = document.getElementById("edit-mode-switch");
+  if (editModeSwitch) {
+    editModeSwitch.classList.toggle("off", !editing);
+    editModeSwitch.setAttribute("aria-pressed", editing ? "true" : "false");
+    const editModeLabel = editModeSwitch.querySelector(".mode-label");
+    if (editModeLabel) editModeLabel.textContent = editing ? "Редактировать" : "Просмотр";
+    editModeSwitch.title = editing
+      ? "Редактировать панель: перемещение, добавление, удаление и изменение виджетов"
+      : "Просмотр панели: виджеты работают как на пульте";
+  }
   if (gridToggle) gridToggle.checked = !!panel.settings.grid;
   if (snapToggle) snapToggle.checked = !!panel.settings.snap;
   if (gridStepInput && document.activeElement !== gridStepInput) gridStepInput.value = String(step);

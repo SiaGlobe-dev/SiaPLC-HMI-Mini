@@ -55,8 +55,8 @@
       overflow: visible;
     }
     .toolbar-pages { background: #0b1424; }
-    /* Панель 1 — три зоны: слева инструменты, в центре «Вписать в окно»
-       с масштабом, справа экран и тема пульта. Зоны переносятся, а не перекрываются. */
+    /* Панель 1 — три зоны: слева инструменты, в центре ICON-046
+       с масштабом и режимом редактирования, справа экран и тема пульта. */
     .toolbar-commands { position: relative; }
     .tool-zone { display: flex; align-items: center; gap: .4em; flex-wrap: wrap; row-gap: .25em; min-width: 0; }
     .tool-left { flex: 0 0 auto; }
@@ -64,12 +64,38 @@
     .tool-right { display: flex; align-items: center; gap: .55em; flex: 0 1 auto; margin-left: auto; justify-content: flex-end; min-width: 0; max-width: 100%; }
     .spacer { flex: 1 1 auto; }
     .sep { flex: 0 0 auto; width: 1px; height: calc(var(--ui-fs-base) * 1.2); background: var(--border-soft); }
-    /* Режим редактирования — рядом с масштабом на второй панели, а не в «Доп. настройках». */
-    .toolbar-edit-mode {
-      margin-left: 0;
-      padding-left: .65em;
-      min-height: calc(var(--ui-fs-base) * 1.4);
-      border-left: 1px solid var(--border-soft);
+    /* Режим редактирования по образцу 1.html: вся плашка — кнопка,
+       слева разделитель, квадрат с карандашом, подпись режима. */
+    .mode-switch {
+      display: inline-flex; align-items: center; gap: .5em;
+      min-height: 2em; padding: .22em .7em .22em .5em;
+      background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: .45em;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+      font-size: var(--ui-fs-base); line-height: 1.25; white-space: nowrap;
+      cursor: pointer; user-select: none;
+      transition: background .15s, border-color .15s;
+    }
+    .mode-switch:hover { background: var(--hover); border-color: var(--control-border); }
+    .mode-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mode-divider { width: 1px; height: 1.1em; background: var(--border-soft); flex: 0 0 auto; }
+    .mode-icon {
+      display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+      width: 1.4em; height: 1.4em; border-radius: .3em;
+      background: var(--accent); color: var(--fit-fg, #fff);
+      transition: background .2s;
+    }
+    .mode-icon svg {
+      display: block; width: .8em; height: .8em; fill: none; stroke: currentColor;
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .mode-switch.off .mode-icon { background: var(--faint); }
+    .mode-switch.off .mode-icon svg { opacity: .45; }
+    .mode-label { color: var(--text); white-space: nowrap; }
+    .mode-input {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+      white-space: nowrap; border: 0; opacity: 0; pointer-events: none;
     }
 
     .btn {
@@ -83,12 +109,15 @@
     .btn:disabled { opacity: .45; cursor: not-allowed; }
     .btn.small { padding: .24em .62em; font-size: var(--ui-fs-base); }
     .btn.active { border-color: var(--accent); background: #1d3252; }
-    /* «Вписать в окно» — яркая белая кнопка в центре панели 1. */
+    /* ICON-046: квадратная акцентная кнопка вместо текста «Вписать в окно». */
     .btn.fit-primary {
       background: #f8fafc; color: #06121f; border-color: #ffffff;
-      font-weight: 800; font-size: var(--ui-fs-base); padding: .32em .9em;
+      width: calc(var(--ui-fs-base) * 2); min-width: calc(var(--ui-fs-base) * 2);
+      height: calc(var(--ui-fs-base) * 2); min-height: 0; padding: 0;
+      display: inline-grid; place-items: center; line-height: 1;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 2px 12px rgba(125, 211, 252, .28);
     }
+    .btn.fit-primary svg { display: block; width: 1.3em; height: 1.3em; pointer-events: none; }
     .btn.fit-primary:hover { background: #ffffff; border-color: #7dd3fc; }
     .btn.icon {
       width: calc(var(--ui-fs-base) * 1.65); min-width: calc(var(--ui-fs-base) * 1.65);
@@ -211,7 +240,7 @@
       #appearance-theme { max-width: 100%; }
     }
 
-    /* Масштаб: −, текущий %, +, «Вписать в окно». */
+    /* Масштаб: ICON-046, −, текущий %, +. */
     .zoom-control {
       display: inline-flex; align-items: center; gap: .1em; flex: 0 0 auto;
       border: 1px solid var(--border); border-radius: .45em; padding: .05em;

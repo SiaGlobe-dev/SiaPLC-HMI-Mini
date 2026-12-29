@@ -706,7 +706,7 @@ export function renderInspector() {
     const empty = document.createElement("div"); empty.className = "empty";
     empty.textContent = isEditMode()
       ? "Ничего не выбрано. Добавьте виджет слева, нажмите на виджет или выделите несколько рамкой на холсте (Ctrl/Shift+клик — добавить/убрать из выделения)."
-      : "Режим редактирования выключен. Включите тумблер «Режим редактирования» сверху, чтобы добавлять, перемещать или удалять виджеты.";
+      : "Режим редактирования выключен. Нажмите «Редактировать» на плашке сверху, чтобы добавлять, перемещать или удалять виджеты.";
     inspectorEl.append(sub, empty);
     inspectorEl._geom = null;
     return;
@@ -736,7 +736,7 @@ export function renderInspector() {
     const list = document.createElement("div"); list.className = "note";
     list.textContent = isEditMode()
       ? "Перетащите любой из выделенных виджетов, чтобы переместить группу целиком. Параметры и точные координаты редактируются при выделении одного виджета."
-      : "Включите «Режим редактирования», чтобы перемещать, добавлять или удалять виджеты.";
+      : "Нажмите «Редактировать» на плашке сверху, чтобы перемещать, добавлять или удалять виджеты.";
     info.appendChild(list);
     inspectorEl.appendChild(info);
     inspectorEl._geom = null;

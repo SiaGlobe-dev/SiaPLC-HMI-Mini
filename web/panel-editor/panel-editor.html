@@ -18,7 +18,7 @@
     Файл открыт локально (file://). Для загрузки виджетов из <code>widgets/*</code> запустите веб-сервер в папке проекта (например, <code>python -m http.server</code>) и откройте страницу по http://.
   </div>
 
-  <!-- Панель 2: инструменты слева, «Вписать в окно»/масштаб в центре,
+  <!-- Панель 2: инструменты слева, ICON-046/масштаб и режим редактирования в центре,
        выбор экрана справа. Страницы живут отдельной третьей панелью ниже. -->
   <div class="toolbar toolbar-commands" role="toolbar" aria-label="Команды редактирования">
     <div class="tool-zone tool-left" id="tool-actions">
@@ -28,13 +28,20 @@
     </div>
 
     <div class="tool-zone tool-center">
-      <button class="btn fit-primary" id="zoom-fit" type="button" title="Вписать экран в окно">Вписать в окно</button>
+      <button class="btn fit-primary" id="zoom-fit" type="button" title="Вписать экран в окно" aria-label="Вписать экран в окно"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4 V20 M22 4 V20"/><path d="M17 8 L21 12 L17 16"/><path d="M7 8 L3 12 L7 16"/><path d="M3 12 H21"/></svg></button>
       <div class="zoom-control" role="group" aria-label="Масштаб холста">
         <button class="btn icon sm" id="zoom-out" type="button" title="Уменьшить (Ctrl + колесо мыши)">−</button>
         <span class="zoom-label" id="zoom-label" title="Текущий масштаб холста">100%</span>
         <button class="btn icon sm" id="zoom-in" type="button" title="Увеличить (Ctrl + колесо мыши)">+</button>
       </div>
-      <label class="toggle toolbar-edit-mode" title="Перемещение, добавление, удаление и изменение виджетов"><input id="edit-mode-toggle" type="checkbox" checked> Режим редактирования</label>
+      <!-- Образец 1.html: вся плашка — одна кнопка. Скрытый checkbox сохраняет
+           контракт #edit-mode-toggle для виджетов и старого кода редактора. -->
+      <div class="mode-switch" id="edit-mode-switch" role="button" tabindex="0" aria-label="Переключить режим редактирования" aria-pressed="true" title="Редактировать панель: перемещение, добавление, удаление и изменение виджетов">
+        <span class="mode-divider" aria-hidden="true"></span>
+        <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        <span class="mode-label">Редактировать</span>
+        <input class="mode-input" id="edit-mode-toggle" type="checkbox" checked aria-hidden="true" tabindex="-1">
+      </div>
     </div>
 
     <!-- Экран планшета/панели: выбор пресета перенесён со строки сообщений. -->
