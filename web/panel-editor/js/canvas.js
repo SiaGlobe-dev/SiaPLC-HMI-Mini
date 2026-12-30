@@ -96,6 +96,7 @@ export function initCanvas(dom) {
   setupZoomAndPan();
   setupPaletteDrop();
   initPaletteSearch();
+  initPaletteRoot();
 }
 
 export function applySettingsUI() {
@@ -106,17 +107,15 @@ export function applySettingsUI() {
   canvasEl.style.backgroundSize = step + "px " + step + "px";
   canvasEl.classList.toggle("edit-mode", editing);
   if (editModeToggle) editModeToggle.checked = editing;
-  // Видимая плашка по образцу 1.html. Скрытый checkbox остаётся источником
-  // состояния для виджетов и старого кода; подпись и цвета следуют за ним.
+  // Видимый сегментный переключатель из двух кнопок. Скрытый checkbox
+  // остаётся источником состояния для виджетов и старого кода; обе подписи
+  // всегда видны, активный сегмент определяется aria-pressed.
   const editModeSwitch = document.getElementById("edit-mode-switch");
   if (editModeSwitch) {
-    editModeSwitch.classList.toggle("off", !editing);
-    editModeSwitch.setAttribute("aria-pressed", editing ? "true" : "false");
-    const editModeLabel = editModeSwitch.querySelector(".mode-label");
-    if (editModeLabel) editModeLabel.textContent = editing ? "Редактировать" : "Просмотр";
-    editModeSwitch.title = editing
-      ? "Редактировать панель: перемещение, добавление, удаление и изменение виджетов"
-      : "Просмотр панели: виджеты работают как на пульте";
+    Array.from(editModeSwitch.querySelectorAll(".mode-segment")).forEach((segment) => {
+      const active = (segment.dataset.mode === "edit") === editing;
+      segment.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   }
   if (gridToggle) gridToggle.checked = !!panel.settings.grid;
   if (snapToggle) snapToggle.checked = !!panel.settings.snap;
@@ -757,26 +756,25 @@ export function duplicateWidget(id) {
   savePanel();
 }
 
-// ── Палитра: дерево разделов из фактического каталога и метка «Стандарт» ──
-// Палитра не хранит список категорий: разделы, подразделы и виджеты приходят
-// с сервера (/panel-editor/widgets-tree.json). Дерево строится из фактических
-// папок Standards\widgets; здесь только рисуем его — с треугольником,
-// счётчиком и вложенностью. При каждом запуске всё СВЁРНУТО: раскрывает
-// пользователь вручную, прошлое состояние в localStorage не сохраняем.
+// ── Палитра: дерево выбранного корня из фактического каталога и ICON-030 ──
+// Сервер отдаёт структуру папок выбранного корня: верхний уровень Активные /
+// Визуальные, ниже — тематические подразделы и карточки. Происхождение и
+// назначение определяет путь, а не поля widget.json. При каждом запуске всё
+// СВЁРНУТО; раскрытие и выбор корня живут в памяти страницы.
 
 const TREE_URL = "/panel-editor/widgets-tree.json";
 
-// Метка «Стандарт»: список виджетов, прошедших приёмку. Источник —
-// Standards\widgets\STANDARD.json: программа отдаёт его по своему адресу.
-// Маленькие часы в эталон ещё не входят — метки у них нет.
-const STANDARD_URL = "/panel-editor/widget-standard.json";
-const STANDARD_EXCLUDE = new Set(["segclock_small"]);
-
-let standardWidgets = null;
 let paletteTree = null;       // null — ещё грузится; массив — ответ сервера
 let paletteTreeFailed = false;
 let paletteAddHandler = null;
 let paletteRendered = false;
+let paletteTreeSeq = 0;
+
+// Один ComboBox корня каталога: Стандарт (по умолчанию) или User. Он заменяет
+// четыре кнопки-фильтра; назначение Активные / Визуальные приходит папками.
+const PALETTE_ROOTS = ["standard", "user"];
+let paletteRoot = "standard";
+let paletteRootSelect = null;
 
 // Ключи раскрытых разделов (путь папки). Только память текущей сессии.
 const expandedGroups = new Set();
@@ -791,10 +789,9 @@ let paletteSearchClear = null;
 let paletteSearchStatus = null;
 
 // Метаданные widget.json для поиска по описанию/назначению/подсказкам/display.
-// Дерево от сервера несёт только id и name, поэтому недостающие поля читаем
-// из /panel-editor/widgets/<папка>/widget.json (путь берём из самого дерева).
+// Дерево несёт id, name, path и band; описания догружаем по стабильному id.
 const paletteWidgetMeta = new Map();      // id → поля widget.json
-const paletteWidgetPaths = new Map();     // id → фактическая папка в Standards/widgets
+const paletteWidgetPaths = new Map();     // id → фактическая папка выбранного корня
 const paletteMetaLoaded = new Set();
 const paletteMetaLoading = new Set();
 const paletteMetaQueue = [];
@@ -802,33 +799,25 @@ let paletteMetaActive = 0;
 let paletteSearchRefreshTimer = 0;
 const PALETTE_META_CONCURRENCY = 8;
 
-function loadStandardWidgets() {
-  fetch(STANDARD_URL, { cache: "no-store" })
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data) => {
-      const list = Array.isArray(data) ? data : (data && Array.isArray(data.widgets) ? data.widgets : []);
-      standardWidgets = new Set(list.map(String).filter((id) => !STANDARD_EXCLUDE.has(id)));
-      if (paletteRendered) renderPalette(paletteAddHandler);
-    })
-    .catch(() => { standardWidgets = new Set(); });
-}
-
 function loadPaletteTree() {
-  fetch(TREE_URL, { cache: "no-store" })
+  const requestedRoot = paletteRoot;
+  const seq = ++paletteTreeSeq;
+  fetch(TREE_URL + "?root=" + encodeURIComponent(requestedRoot), { cache: "no-store" })
     .then((response) => (response.ok ? response.json() : null))
     .then((data) => {
+      if (seq !== paletteTreeSeq || requestedRoot !== paletteRoot) return;
       paletteTree = data && Array.isArray(data.tree) ? data.tree : [];
       paletteTreeFailed = !paletteTree.length;
       if (paletteRendered) renderPalette(paletteAddHandler);
     })
     .catch(() => {
+      if (seq !== paletteTreeSeq || requestedRoot !== paletteRoot) return;
       paletteTree = [];
       paletteTreeFailed = true;
       if (paletteRendered) renderPalette(paletteAddHandler);
     });
 }
 
-loadStandardWidgets();
 loadPaletteTree();
 // Пользователь может перетасовать папки в Проводнике при открытой HMI.
 // При возврате в окно перечитываем фактическое дерево, не сбрасывая панель.
@@ -866,10 +855,13 @@ function paletteNode(node) {
     })
     .filter(Boolean);
   const count = widgets.length + children.reduce((sum, child) => sum + child.count, 0);
-  if (!count) return null;
+  // Верхние папки Активные / Визуальные остаются в дереве даже пустыми:
+  // выбранный корень всегда показывает оба обязательных раздела.
+  const keepEmpty = node.keepEmpty === true;
+  if (!count && !keepEmpty) return null;
   const title = String(node.title || node.name || "Раздел");
   const key = String(node.path || title);
-  return { title, hint: node.hint ? String(node.hint) : "", key, widgets, children, count };
+  return { title, hint: node.hint ? String(node.hint) : "", key, widgets, children, count, keepEmpty };
 }
 
 function paletteRoots() {
@@ -889,11 +881,23 @@ function paletteItem(type, onAdd) {
   btn.type = "button";
   btn.className = "palette-item";
   btn.draggable = true;
-  const standard = standardWidgets ? standardWidgets.has(type) : false;
+  // ICON-030 monitor из SiaGlobe.UI.Kit: только карточки из папки Активные.
+  // Назначение определяет фактический путь, текстового бейджа в карточке нет.
+  const band = (paletteWidgetMeta.get(type) || {}).band;
+  const fbdLinked = band === "active";
+  btn.dataset.widgetType = type;
+  btn.dataset.band = band === "active" ? "active" : "visual";
+  const fbdTip = tr("Есть привязка к FBD");
+  const fbdIcon = fbdLinked
+    ? '<span class="fbd-link-icon" data-icon="ICON-030" role="img" title="' + escapeHtml(fbdTip) + '" aria-label="' + escapeHtml(fbdTip) + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+          '<path d="M 2.88,3.89 L 21.12,3.89 L 21.12,16.06 L 2.88,16.06 L 2.88,3.89 M 7.94,20.11 L 16.06,20.11 M 12,16.06 L 12,20.11"/>' +
+        '</svg></span>'
+    : '';
   btn.innerHTML = '<span class="name">' + escapeHtml(def.name) + '</span>' +
     '<span class="meta-line">' +
       '<span class="meta">' + escapeHtml(type) + '</span>' +
-      (standard ? '<span class="std-badge" title="Прошёл приёмку в стандарте виджетов">Стандарт</span>' : '') +
+      fbdIcon +
     '</span>' +
     '<span class="add" title="Перетащите на холст" aria-hidden="true">⠿</span>';
   btn.title = def.name + " — перетащите на холст";
@@ -1009,6 +1013,7 @@ function rememberPaletteMeta(id, item) {
     next[key] = item[key];
     if (key !== "name") hasDescriptive = true;
   });
+  if (item.band === "active" || item.band === "visual") next.band = item.band;
   if (Object.keys(next).length) paletteWidgetMeta.set(id, next);
   // Обогащённое дерево (если сервер уже отдаёт описания) не требует догрузки.
   if (hasDescriptive) paletteMetaLoaded.add(id);
@@ -1103,8 +1108,8 @@ function pumpPaletteMetaQueue() {
   while (paletteMetaActive < PALETTE_META_CONCURRENCY && paletteMetaQueue.length) {
     const id = paletteMetaQueue.shift();
     paletteMetaActive += 1;
-    const path = paletteWidgetPaths.get(id) || id;
-    const url = "/panel-editor/widgets/" + String(path).split("/").map(encodeURIComponent).join("/") + "/widget.json";
+    // Стабильный id — единственный адрес: сервер найдёт паспорт в любом корне.
+    const url = "/panel-editor/widgets/" + encodeURIComponent(id) + "/widget.json";
     fetch(url, { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
@@ -1169,6 +1174,30 @@ function onPaletteSearchInput() {
   updatePaletteSearchClear();
   if (paletteEl) paletteEl.scrollTop = 0;
   renderPalette(paletteAddHandler);
+}
+
+function setPaletteRoot(value) {
+  const next = String(value == null ? "" : value).trim().toLowerCase();
+  if (PALETTE_ROOTS.indexOf(next) < 0 || next === paletteRoot) return false;
+  paletteRoot = next;
+  paletteTree = null;
+  paletteTreeFailed = false;
+  expandedGroups.clear();
+  searchCollapsedGroups.clear();
+  if (paletteRootSelect) paletteRootSelect.value = paletteRoot;
+  if (paletteEl) paletteEl.scrollTop = 0;
+  if (paletteRendered) renderPalette(paletteAddHandler);
+  loadPaletteTree();
+  return true;
+}
+
+function initPaletteRoot() {
+  paletteRootSelect = document.getElementById("palette-root-select");
+  if (!paletteRootSelect) return;
+  paletteRootSelect.value = paletteRoot;
+  paletteRootSelect.addEventListener("change", () => {
+    if (!setPaletteRoot(paletteRootSelect.value)) paletteRootSelect.value = paletteRoot;
+  });
 }
 
 function initPaletteSearch() {
@@ -1236,7 +1265,7 @@ export function renderPalette(onAdd) {
     return;
   }
   if (!roots.length) {
-    paletteEl.appendChild(paletteMessage("Каталог виджетов пуст: в Standards\\widgets нет widget.json."));
+    paletteEl.appendChild(paletteMessage(tr("В этом каталоге пока нет виджетов.")));
     if (paletteSearchStatus) paletteSearchStatus.hidden = true;
     return;
   }
@@ -1292,13 +1321,14 @@ function collectPaletteKeys(nodes, into) {
 
 export function setAllPaletteGroups(open) {
   const tokens = paletteQueryTokens();
+  const allRoots = paletteRoots();
+  const roots = allRoots || [];
   if (tokens.length) {
     // Во время поиска кнопки сворачивают/раскрывают только результаты и не
     // трогают запомненное состояние обычного дерева (expandedGroups).
     searchCollapsedGroups.clear();
     if (!open) {
-      const roots = paletteRoots();
-      if (roots) {
+      if (roots.length) {
         const keys = [];
         collectPaletteKeys(filteredPaletteRoots(roots, tokens), keys);
         keys.forEach((key) => searchCollapsedGroups.add(key));
@@ -1309,8 +1339,7 @@ export function setAllPaletteGroups(open) {
   }
   expandedGroups.clear();
   if (open) {
-    const roots = paletteRoots();
-    if (roots) {
+    if (roots.length) {
       const keys = [];
       collectPaletteKeys(roots, keys);
       keys.forEach((key) => expandedGroups.add(key));

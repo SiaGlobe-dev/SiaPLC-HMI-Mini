@@ -111,32 +111,32 @@ html[data-hmi-audience="luma-1"] {
   color-scheme: light;
   --bg: #FFF8EE; --panel: #FFFFFF; --panel-alt: #FFF3E4;
   --line: #F0DFC4; --line-strong: #E6CFA8; --text: #3A2E22; --muted: #7B6853;
-  --accent: #FF8A3D; --ok: #3FA66B; --err: #E5534B;
+  --accent: #E85D00; --ok: #3FA66B; --err: #E5534B;
   --sia-card: #FFFFFF; --sia-border: #E6CFA8; --sia-text: #3A2E22; --sia-muted: #7B6853;
-  --sia-accent: #FF8A3D; --sia-warn: #C99700; --sia-bad: #E5534B; --sia-heat: #FF8A3D;
-  --sia-ok: #3FA66B; --sia-ok-soft: #E7F6EE; --sia-heat-soft: #FFF0E0; --sia-track: #FFF3E4;
+  --sia-accent: #E85D00; --sia-warn: #C99700; --sia-bad: #E5534B; --sia-heat: #E85D00;
+  --sia-ok: #3FA66B; --sia-ok-soft: #E7F6EE; --sia-heat-soft: #FFF0E6; --sia-track: #FFF3E4;
   --sia-grid: rgba(123, 104, 83, .16);
   --aud-font: "Segoe UI", system-ui, sans-serif;
   --aud-radius: 14px; --aud-radius-sm: 12px;
   --aud-shadow: 0 8px 22px rgba(138, 119, 96, .12);
-  --aud-key-bg: #FF8A3D;
+  --aud-key-bg: #E85D00;
   --aud-header-bg: linear-gradient(120deg, #FFFFFF, #FFF3E4);
   --aud-header-border: #E6CFA8; --aud-header-text: #3A2E22; --aud-header-muted: #7B6853;
-  --aud-header-line: rgba(191, 164, 117, .28); --aud-header-live: #FF8A3D;
+  --aud-header-line: rgba(191, 164, 117, .28); --aud-header-live: #E85D00;
   --aud-tab-bg: #FFF3E4; --aud-tab-border: #F0DFC4; --aud-tab-text: #7B6853;
-  --aud-tab-hover: #FFF0E0; --aud-tab-active-bg: #FF8A3D; --aud-tab-active-fg: #FFFFFF;
-  --aud-tab-shadow: 0 3px 10px rgba(230, 118, 40, .24);
+  --aud-tab-hover: #FFF0E6; --aud-tab-active-bg: #E85D00; --aud-tab-active-fg: #FFFFFF;
+  --aud-tab-shadow: 0 3px 10px rgba(196, 78, 0, .24);
   --aud-info-hint: 12.5px; --aud-info-pad: 10px 14px; --aud-info-value: 30px;
-  --aud-primary-bg: linear-gradient(180deg, #E67628, #FF8A3D); --aud-primary-fg: #FFFFFF;
-  --aud-primary-border: #FF8A3D; --aud-stop-bg: #FFF0E0; --aud-stop-fg: #E67628;
+  --aud-primary-bg: linear-gradient(180deg, #C44E00, #E85D00); --aud-primary-fg: #FFFFFF;
+  --aud-primary-border: #E85D00; --aud-stop-bg: #FFF0E6; --aud-stop-fg: #C44E00;
   --aud-stop-border: #E6CFA8; --aud-ghost-bg: linear-gradient(180deg, #FFFFFF, #FFF3E4);
   --aud-ghost-fg: #3A2E22; --aud-action-border: #E6CFA8;
   --aud-action-shadow: 0 4px 12px rgba(138, 119, 96, .12);
-  --aud-progress-fill: linear-gradient(90deg, #FF8A3D, #E67628);
+  --aud-progress-fill: linear-gradient(90deg, #E85D00, #C44E00);
 }
 html[data-hmi-audience="luma-1"] body {
   background:
-    radial-gradient(circle at 12% 0%, rgba(255, 138, 61, .12), transparent 40%),
+    radial-gradient(circle at 12% 0%, rgba(232, 93, 0, .12), transparent 40%),
     radial-gradient(circle at 95% 92%, rgba(63, 166, 107, .08), transparent 38%), var(--bg);
 }
 

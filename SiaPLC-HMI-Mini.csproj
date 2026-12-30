@@ -14,9 +14,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>SiaPLC-HMI-Mini — отдельный редактор панели оператора: panel.json и библиотека виджетов</Description>
     <FileDescription>SiaPLC-HMI-Mini — редактор панели оператора</FileDescription>
-    <Version>0.1.110</Version>
-    <FileVersion>0.1.110</FileVersion>
-    <AssemblyVersion>0.1.110</AssemblyVersion>
+    <Version>0.1.124</Version>
+    <FileVersion>0.1.124</FileVersion>
+    <AssemblyVersion>0.1.124</AssemblyVersion>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -54,6 +54,7 @@
   <ItemGroup>
     <None Include="web\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="Standards\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="User\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="ui.manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="lang-kit\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

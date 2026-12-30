@@ -22,6 +22,10 @@
       --ui-fs-card-title: calc(var(--ui-fs-base) * 1.15);
       --ui-fs-main-title: calc(var(--ui-fs-base) * 1.30);
       --ui-fs-hero: calc(var(--ui-fs-base) * 2.20);
+      /* Единая геометрия ряда тулбара: H = 40/48 px при базе 20/24,
+         иконки ICON-NNN — 24/28.8 px. Радиус и цвета сегментов — из Fl-токенов темы. */
+      --toolbar-control-h: calc(var(--ui-fs-base) * 2);
+      --toolbar-icon-size: calc(var(--ui-fs-base) * 1.2);
     }
 
     * { box-sizing: border-box; }
@@ -64,34 +68,44 @@
     .tool-right { display: flex; align-items: center; gap: .55em; flex: 0 1 auto; margin-left: auto; justify-content: flex-end; min-width: 0; max-width: 100%; }
     .spacer { flex: 1 1 auto; }
     .sep { flex: 0 0 auto; width: 1px; height: calc(var(--ui-fs-base) * 1.2); background: var(--border-soft); }
-    /* Режим редактирования по образцу 1.html: вся плашка — кнопка,
-       слева разделитель, квадрат с карандашом, подпись режима. */
+    /* Рабочий режим — один сдвоенный сегментный контрол. Внутри него две
+       настоящие кнопки без собственных рамок; обе подписи всегда видны.
+       Активный сегмент — сплошной FlAccentBrush с FlLogoFgBrush, неактивный —
+       FlPanelBrush с FlTextBrush. Общий габарит, радиус и кегль — как у
+       кнопки «Вписать» и кнопочного степпера Zoom. */
     .mode-switch {
-      display: inline-flex; align-items: center; gap: .5em;
-      min-height: 2em; padding: .22em .7em .22em .5em;
-      background: var(--panel); color: var(--text);
-      border: 1px solid var(--border); border-radius: .45em;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
-      font-size: var(--ui-fs-base); line-height: 1.25; white-space: nowrap;
-      cursor: pointer; user-select: none;
-      transition: background .15s, border-color .15s;
+      display: inline-grid; grid-auto-flow: column; grid-auto-columns: max-content;
+      align-items: stretch; flex: 0 0 auto;
+      height: var(--toolbar-control-h); min-height: var(--toolbar-control-h);
+      overflow: hidden; border: 1px solid var(--control-border);
+      border-radius: var(--fl-button-radius); background: var(--fl-panel);
+      white-space: nowrap; cursor: default; user-select: none;
     }
-    .mode-switch:hover { background: var(--hover); border-color: var(--control-border); }
-    .mode-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .mode-divider { width: 1px; height: 1.1em; background: var(--border-soft); flex: 0 0 auto; }
+    .mode-segment {
+      appearance: none; -webkit-appearance: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+      height: 100%; min-height: 0; min-width: 0; margin: 0; padding: 0 .7em;
+      border: 0; border-radius: 0; box-shadow: none;
+      background: var(--fl-panel); color: var(--fl-text);
+      font: inherit; font-size: var(--ui-fs-base); line-height: 1.25; font-weight: 400;
+      cursor: pointer; white-space: nowrap;
+    }
+    .mode-segment[aria-pressed="true"] { background: var(--fl-accent); color: var(--fl-logo-fg); }
+    .mode-segment[aria-pressed="false"]:hover { box-shadow: inset 0 0 0 1px var(--fl-accent); }
+    .mode-segment[aria-pressed="true"]:hover { background: var(--fl-accent); color: var(--fl-logo-fg); }
+    .mode-segment:focus-visible { outline: 2px solid var(--fl-accent); outline-offset: -3px; }
+    .mode-segment[aria-pressed="true"]:focus-visible { outline-color: var(--fl-logo-fg); }
+    .mode-segment:disabled { opacity: .45; cursor: not-allowed; }
     .mode-icon {
       display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-      width: 1.4em; height: 1.4em; border-radius: .3em;
-      background: var(--accent); color: var(--fit-fg, #fff);
-      transition: background .2s;
+      width: var(--toolbar-icon-size); height: var(--toolbar-icon-size);
+      background: none; color: inherit;
     }
     .mode-icon svg {
-      display: block; width: .8em; height: .8em; fill: none; stroke: currentColor;
-      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+      display: block; width: 100%; height: 100%; fill: none; stroke: currentColor;
+      stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none;
     }
-    .mode-switch.off .mode-icon { background: var(--faint); }
-    .mode-switch.off .mode-icon svg { opacity: .45; }
-    .mode-label { color: var(--text); white-space: nowrap; }
+    .mode-label { color: inherit; white-space: nowrap; }
     .mode-input {
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
       overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
@@ -100,7 +114,7 @@
 
     .btn {
       background: #172640; color: var(--text); border: 1px solid #29416b;
-      border-radius: .45em; padding: .32em .72em; font: inherit; font-size: var(--ui-fs-base);
+      border-radius: var(--fl-button-radius); padding: .32em .72em; font: inherit; font-size: var(--ui-fs-base);
       line-height: 1.25; min-height: 2em; display: inline-flex; align-items: center;
       justify-content: center; gap: .35em; cursor: pointer; white-space: nowrap;
     }
@@ -112,17 +126,26 @@
     /* ICON-046: квадратная акцентная кнопка вместо текста «Вписать в окно». */
     .btn.fit-primary {
       background: #f8fafc; color: #06121f; border-color: #ffffff;
-      width: calc(var(--ui-fs-base) * 2); min-width: calc(var(--ui-fs-base) * 2);
-      height: calc(var(--ui-fs-base) * 2); min-height: 0; padding: 0;
+      width: var(--toolbar-control-h); min-width: var(--toolbar-control-h);
+      height: var(--toolbar-control-h); min-height: 0; padding: 0;
       display: inline-grid; place-items: center; line-height: 1;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 2px 12px rgba(125, 211, 252, .28);
     }
-    .btn.fit-primary svg { display: block; width: 1.3em; height: 1.3em; pointer-events: none; }
+    .btn.fit-primary svg {
+      display: block; width: var(--toolbar-icon-size); height: var(--toolbar-icon-size);
+      fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none;
+    }
     .btn.fit-primary:hover { background: #ffffff; border-color: #7dd3fc; }
     .btn.icon {
-      width: calc(var(--ui-fs-base) * 1.65); min-width: calc(var(--ui-fs-base) * 1.65);
-      height: calc(var(--ui-fs-base) * 1.65); padding: 0; display: inline-grid; place-items: center;
-      min-height: 0; font-size: var(--ui-fs-main-title); line-height: 1;
+      width: var(--toolbar-control-h); min-width: var(--toolbar-control-h);
+      height: var(--toolbar-control-h); padding: 0; display: inline-grid; place-items: center;
+      min-height: 0; font-size: var(--ui-fs-base); line-height: 1;
+    }
+    .btn.icon svg {
+      display: block; width: var(--toolbar-icon-size); height: var(--toolbar-icon-size);
+      fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none;
     }
     .btn.icon.sm {
       width: calc(var(--ui-fs-base) * 1.4); min-width: calc(var(--ui-fs-base) * 1.4);
@@ -204,15 +227,17 @@
     .page-tabs { display: flex; flex-wrap: nowrap; gap: .3em; min-width: 3em; flex: 0 1 auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
     .page-tabs::-webkit-scrollbar { display: none; }
     .page-arrow {
-      flex: 0 0 auto; width: calc(var(--ui-fs-base) * 1.45); height: calc(var(--ui-fs-base) * 1.45);
+      flex: 0 0 auto; width: var(--toolbar-control-h); height: var(--toolbar-control-h);
       padding: 0; display: inline-grid; place-items: center;
-      background: #172640; color: var(--text); border: 1px solid #29416b; border-radius: .4em;
-      font: inherit; font-size: var(--ui-fs-card-title); line-height: 1; cursor: pointer;
+      background: #172640; color: var(--text); border: 1px solid #29416b; border-radius: var(--fl-button-radius);
+      font: inherit; font-size: var(--ui-fs-base); line-height: 1; cursor: pointer;
     }
     .page-arrow:hover:not(:disabled) { border-color: var(--accent); }
     .page-arrow:disabled { opacity: .35; cursor: default; }
     .page-tab {
-      appearance: none; border: 1px solid var(--border-soft); border-radius: 999px;
+      appearance: none; display: inline-flex; align-items: center; justify-content: center;
+      height: var(--toolbar-control-h); min-height: var(--toolbar-control-h);
+      border: 1px solid var(--border-soft); border-radius: var(--fl-button-radius);
       background: var(--surface); color: var(--muted); padding: .26em .8em;
       font: inherit; font-size: var(--ui-fs-base); line-height: 1.25; cursor: pointer; white-space: nowrap; flex: 0 0 auto;
     }
@@ -228,8 +253,8 @@
       width: max(260px, calc(var(--ui-fs-base) * 17.2));
       max-width: 100%;
       background: #172640; color: var(--text); border: 1px solid #29416b;
-      border-radius: .45em; padding: .25em .45em; font: inherit; font-size: var(--ui-fs-base);
-      line-height: 1.25; min-height: 2em; cursor: pointer;
+      border-radius: var(--fl-button-radius); padding: 0 .45em; font: inherit; font-size: var(--ui-fs-base);
+      line-height: 1.25; height: var(--toolbar-control-h); min-height: var(--toolbar-control-h); cursor: pointer;
     }
     .preset-select:focus { outline: none; border-color: var(--accent); }
     /* Тема рабочего пульта: отдельный список рядом с экраном. */
@@ -242,15 +267,24 @@
 
     /* Масштаб: ICON-046, −, текущий %, +. */
     .zoom-control {
-      display: inline-flex; align-items: center; gap: .1em; flex: 0 0 auto;
-      border: 1px solid var(--border); border-radius: .45em; padding: .05em;
-      background: #0f1a2c;
+      display: inline-flex; align-items: center; gap: 0; flex: 0 0 auto;
+      height: var(--toolbar-control-h); min-height: var(--toolbar-control-h);
+      border: 1px solid var(--border); border-radius: var(--fl-button-radius);
+      padding: 0; overflow: hidden; background: #0f1a2c;
     }
-    .zoom-control .btn { border: 0; background: transparent; }
+    .zoom-control .btn {
+      height: 100%; min-height: 0; border: 0; border-radius: 0;
+      background: transparent; font-size: var(--ui-fs-base); line-height: 1;
+    }
     .zoom-control .btn:hover { background: #172640; }
-    .zoom-control .btn.small { border-radius: 6px; }
+    .zoom-control .btn.icon.sm {
+      width: var(--toolbar-control-h); min-width: var(--toolbar-control-h);
+      height: 100%; min-height: 0; font-size: var(--ui-fs-base);
+    }
     .zoom-label {
-      min-width: calc(var(--ui-fs-base) * 2.2); text-align: center; font-size: var(--ui-fs-base); line-height: 1.25; color: var(--text-2);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: calc(var(--ui-fs-base) * 2.2); height: 100%; text-align: center;
+      font-size: var(--ui-fs-base); line-height: 1.25; color: var(--text-2);
       font-variant-numeric: tabular-nums;
     }
 
@@ -363,6 +397,24 @@
     .palette-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--ui-fs-card-title); line-height: 1.25; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
     .palette-hint { font-size: var(--ui-fs-secondary); line-height: 1.35; color: var(--text-2); }
 
+    /* Один канонический ComboBox корня: Стандарт (по умолчанию) или User.
+       Меняет только видимый каталог палитры; холст и panel.json не трогает. */
+    .palette-root { display: flex; align-items: center; gap: .45em; flex: 0 0 auto; min-width: 0; }
+    .palette-root-label {
+      flex: 0 0 auto; font-size: var(--ui-fs-secondary); line-height: 1.25;
+      font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+    .palette-root-select {
+      flex: 1 1 auto; min-width: 0; width: 100%;
+      height: var(--toolbar-control-h); min-height: var(--toolbar-control-h);
+      padding: 0 .45em; border: 1px solid var(--control-border);
+      border-radius: var(--fl-button-radius); background: var(--control-bg); color: var(--text);
+      font: inherit; font-size: var(--ui-fs-base); line-height: 1.25; cursor: pointer;
+    }
+    .palette-root-select:hover { border-color: var(--accent); }
+    .palette-root-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
     /* Поиск по палитре: постоянное поле над деревом, цвета — из темы. */
     .palette-search { flex: 0 0 auto; min-width: 0; }
     .palette-search-box {
@@ -419,8 +471,14 @@
     }
     .palette-empty-clear:hover { background: var(--hover, rgba(127, 127, 127, .16)); }
     .palette-bar .palette {
-      display: flex; flex-direction: column; flex: 1 1 auto; gap: .3em; min-height: 0;
-      overflow-y: auto; overflow-x: hidden; padding: .1em .1em .3em; scrollbar-width: thin;
+      /* Ритм дерева как в аккордеоне FBD-Mini: отдельные ветки, зазор между
+         ними и направляющая вложенности. При BaseFontSize 20 это 9 / 5.6 / 8 px;
+         clamp сохраняет диапазоны при росте шрифта до 24 px. */
+      --palette-root-gap: clamp(8px, calc(var(--ui-fs-base) * .45), 10px);
+      --palette-child-gap: clamp(4px, calc(var(--ui-fs-base) * .28), 6px);
+      --palette-list-top: clamp(6px, calc(var(--ui-fs-base) * .4), 9px);
+      display: flex; flex-direction: column; flex: 1 1 auto; gap: var(--palette-root-gap); min-height: 0;
+      overflow-y: auto; overflow-x: hidden; padding: .1em .45em .3em .1em; scrollbar-width: thin; scrollbar-gutter: stable;
     }
     .palette-item {
       background: var(--surface); color: var(--text); border: 1px solid var(--border-soft);
@@ -443,46 +501,55 @@
     .palette-bar .palette-item .meta { grid-column: 1; font-size: var(--ui-fs-secondary); line-height: 1.3; white-space: normal; overflow-wrap: anywhere; color: var(--muted); }
     .palette-bar .palette-item .add { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: var(--ui-fs-main-title); font-weight: 700; color: var(--accent); line-height: 1; }
 
-    /* Категории палитры — «папки»: шапка с треугольником, названием и счётчиком. */
-    .palette-bar .palette-group { display: flex; flex-direction: column; flex: 0 0 auto; }
+    /* Категории и подкатегории — «папки» аккордеона, как в FBD-Mini: плоская
+       шапка с треугольником, названием и счётчиком; карточками остаются только
+       сами виджеты. */
+    .palette-bar .palette-group { display: flex; flex-direction: column; flex: 0 0 auto; min-width: 0; }
     .palette-group-head {
-      display: flex; align-items: center; gap: .35em; width: 100%;
-      padding: .35em .4em; border-radius: .4em;
-      border: 1px solid var(--border-soft); background: #0a1322;
-      color: var(--muted); font: inherit; font-size: var(--ui-fs-base); line-height: 1.25; font-weight: 700;
+      display: flex; align-items: center; gap: .35em; width: 100%; min-width: 0;
+      padding: .45em .2em .35em; border: 0; border-top: 1px solid var(--border-soft); border-radius: 0;
+      background: transparent; color: var(--text-2); font: inherit; font-size: var(--ui-fs-base); line-height: 1.25; font-weight: 700;
       letter-spacing: .04em; text-transform: uppercase; text-align: left; cursor: pointer;
     }
-    .palette-group-head:hover { border-color: var(--accent); color: var(--text); }
+    .palette-group-head:hover { color: var(--text); }
+    .palette-group-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .palette-group-head .group-tw { flex: 0 0 auto; color: var(--accent); font-size: var(--ui-fs-base); line-height: 1; text-align: center; }
     .palette-group-head .group-name { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: break-word; line-height: 1.25; }
     .palette-group-head .group-count {
-      padding: .08em .45em; border-radius: .4em; background: #0e1a2e;
-      color: var(--muted); font-size: var(--ui-fs-secondary); line-height: 1.3; letter-spacing: 0;
+      flex: 0 0 auto; padding: .05em .1em; border-radius: 0; background: transparent;
+      color: var(--muted); font-size: var(--ui-fs-secondary); line-height: 1.3; font-weight: 400; letter-spacing: 0;
     }
-    .palette-group .group-list { display: flex; flex-direction: column; gap: .3em; margin-top: .3em; }
+    .palette-bar .palette > .palette-group:first-child > .palette-group-head { border-top-color: transparent; padding-top: .2em; }
+    .palette-group .group-list { display: flex; flex-direction: column; gap: var(--palette-child-gap); margin-top: var(--palette-list-top); min-width: 0; }
+    /* Направляющая охватывает всю раскрытую ветку, как group-list в FBD-Mini. */
+    .palette-bar .palette > .palette-group > .group-list { margin-left: 7px; padding-left: 8px; border-left: 1px solid var(--border-soft); }
     .palette-group:not(.open) .group-list { display: none; }
 
-    /* Вложенные подразделы: отступ с направляющей, шапка спокойнее верхней. */
-    .palette-bar .palette-subgroup { margin-left: .25em; padding-left: .35em; border-left: 1px solid var(--border-soft); }
+    /* Вложенные подразделы — плоские подпапки на общей направляющей родителя;
+       их заголовок начинается в 16 px от левого края родительской категории. */
+    .palette-bar .palette-subgroup { min-width: 0; }
     .palette-subgroup > .palette-group-head {
-      padding: .3em .35em; font-size: var(--ui-fs-secondary); line-height: 1.25; font-weight: 600;
+      padding: .32em .3em; border-top: 0; border-radius: .35em; color: var(--text-2);
+      font-size: var(--ui-fs-secondary); line-height: 1.25; font-weight: 600;
       letter-spacing: 0; text-transform: none;
     }
-    .palette-subgroup > .group-list { margin-top: .2em; }
+    .palette-subgroup > .palette-group-head:hover { background: var(--hover); color: var(--text); }
+    .palette-subgroup > .group-list { margin-top: var(--palette-child-gap); }
     .palette-empty { padding: .4em .2em; color: var(--muted); font-size: var(--ui-fs-secondary); line-height: 1.45; }
 
-    /* Строка «тип виджета + метка приёмки»: метка «Стандарт» — жёлтая, как стендовая. */
+    /* Строка «тип виджета + иконка связи с FBD»: ICON-030 monitor активна только
+       при реальном селекторе связи; происхождение показывает верхний фильтр. */
     .palette-bar .palette-item .meta-line {
       grid-column: 1; grid-row: 2;
       display: flex; align-items: center; flex-wrap: wrap; gap: .3em; row-gap: .1em; min-width: 0;
     }
     .palette-bar .palette-item .meta-line .meta { flex: 0 1 auto; min-width: 0; }
-    .palette-bar .palette-item .std-badge {
-      flex: 0 0 auto; padding: .08em .55em; border-radius: 999px;
-      border: 1px solid rgba(251,191,36,.45); background: rgba(251,191,36,.16);
-      color: #fbbf24; font-size: var(--ui-fs-secondary); line-height: 1.3; font-weight: 800; letter-spacing: .03em;
-      white-space: nowrap;
+    .palette-bar .palette-item .fbd-link-icon {
+      flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+      width: calc(var(--ui-fs-secondary) * 1.25); height: calc(var(--ui-fs-secondary) * 1.25);
+      color: var(--accent); line-height: 1; cursor: help;
     }
+    .palette-bar .palette-item .fbd-link-icon svg { display: block; width: 100%; height: 100%; }
 
     .bench-badge {
       display: inline-flex; align-items: center; padding: .12em .55em;

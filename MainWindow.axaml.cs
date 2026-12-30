@@ -1364,7 +1364,7 @@ public partial class MainWindow : ChromeWindow
             return answer;
         }
 
-        answer = EditorStatic.TryServe(_root, method, path);
+        answer = EditorStatic.TryServe(_root, method, path, query);
         if (answer is not null)
         {
             return answer;

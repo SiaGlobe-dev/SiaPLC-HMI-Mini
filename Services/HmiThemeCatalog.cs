@@ -22,7 +22,7 @@ public static class HmiThemeCatalog
     public static readonly HmiTheme[] All =
     {
         new("qubit-11", "QUBIT-11", "#0B1627", "#0E1D33", "#2F7BFF", "#FFFFFF", "#E4EEFB", "#7BBCFF", "#90A8C7", "#2F7BFF", "#101F36", "#1C304B"),
-        new("luma-1", "LUMA-1", "#FFF8EE", "#FFFFFF", "#FF8A3D", "#FFFFFF", "#3A2E22", "#D96A1F", "#7B6853", "#D96A1F", "#FFF8EE", "#F0DFC4"),
+        new("luma-1", "LUMA-1", "#FFF8EE", "#FFFFFF", "#E85D00", "#FFFFFF", "#3A2E22", "#E85D00", "#7B6853", "#E85D00", "#FFF8EE", "#F0DFC4"),
         new("vectra-9", "VECTRA-9", "#070B12", "#0A111C", "#00E5FF", "#041420", "#D8E2F2", "#00E5FF", "#93A6BF", "#00E5FF", "#0E1522", "#1E2A3B"),
         new("kiber-7", "KIBER-7", "#F4F7FB", "#FFFFFF", "#2F80ED", "#FFFFFF", "#1F2A3A", "#2469C9", "#5C6F88", "#2469C9", "#F8FAFD", "#D9E4F2")
     };

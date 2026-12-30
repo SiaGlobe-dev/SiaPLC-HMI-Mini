@@ -260,27 +260,23 @@ if (appearanceSelect) {
   });
 }
 
-// Масштаб: ICON-046, −, %, +. Ctrl + колесо и панорама — в canvas.js.
+// Масштаб: ICON-046, ICON-020, %, ICON-019. Ctrl + колесо и панорама — в canvas.js.
 document.getElementById("zoom-out")?.addEventListener("click", () => zoomBy(1 / 1.2));
 document.getElementById("zoom-in")?.addEventListener("click", () => zoomBy(1.2));
 document.getElementById("zoom-fit")?.addEventListener("click", () => fitDeviceToViewport());
 
-// Вся плашка режима — одна кнопка (образец 1.html). Меняем тот же checkbox,
-// на change которого завязаны редактор и виджеты; представление обновит applySettingsUI.
+// Сдвоенный сегментный переключатель: каждая видимая кнопка прямо задаёт режим.
+// Меняем тот же checkbox, на change которого завязаны редактор и виджеты;
+// представление (aria-pressed обоих сегментов) обновит applySettingsUI.
 function setEditingFromSwitch(editing) {
+  if (editModeToggle.checked === editing) return;
   editModeToggle.checked = editing;
   editModeToggle.dispatchEvent(new Event("change", { bubbles: true }));
 }
 editModeSwitch?.addEventListener("click", (event) => {
-  // Программный click по самому checkbox (старые тесты/вызовы) уже изменил
-  // checked и пришёл сюда всплытием: второй раз не переключаем.
-  if (event.target === editModeToggle) return;
-  setEditingFromSwitch(!editModeToggle.checked);
-});
-editModeSwitch?.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  event.preventDefault();
-  setEditingFromSwitch(!editModeToggle.checked);
+  const segment = event.target.closest ? event.target.closest(".mode-segment") : null;
+  if (!segment || !editModeSwitch.contains(segment)) return;
+  setEditingFromSwitch(segment.dataset.mode === "edit");
 });
 
 editModeToggle.addEventListener("change", () => {

@@ -43,6 +43,12 @@
   --fit-fg: #FFFFFF;
   --fit-border: #5A9BFF;
   --fit-glow: rgba(47, 123, 255, .32);
+  /* Точные ресурсы SiaGlobe.UI.Kit: FlAccentBrush, FlLogoFgBrush, FlPanelBrush, FlTextBrush, FlButtonRadius. */
+  --fl-accent: #2F7BFF;
+  --fl-logo-fg: #FFFFFF;
+  --fl-panel: #1A1F28;
+  --fl-text: #EAF2FB;
+  --fl-button-radius: 8px;
 }
 
 [data-hmi-theme="luma-1"] {
@@ -57,11 +63,11 @@
   --text-2: #5A4635;
   --muted: #7B6853;
   --faint: #957F66;
-  --accent: #D96A1F;
-  --accent-hover: #B95512;
-  --accent-soft: #FFF0E0;
-  --accent-weak: rgba(255, 138, 61, .18);
-  --accent-ring: rgba(255, 138, 61, .35);
+  --accent: #E85D00;
+  --accent-hover: #C44E00;
+  --accent-soft: #FFF0E6;
+  --accent-weak: rgba(232, 93, 0, .18);
+  --accent-ring: rgba(232, 93, 0, .35);
   --ok: #2F8F5B;
   --ok-soft: #E7F6EE;
   --ok-line: rgba(63, 166, 107, .45);
@@ -74,17 +80,22 @@
   --grid-dot: #E2CEAF;
   --control-bg: #FFFFFF;
   --control-border: #E0C8A3;
-  --hover: #FFF0E0;
+  --hover: #FFF0E6;
   --input-bg: #FFF8EE;
   --device-bg1: #FFF8EE;
   --device-bg2: #FFF2E2;
   --border-block: #BFA475;
-  --glow-a: rgba(255, 138, 61, .10);
+  --glow-a: rgba(232, 93, 0, .10);
   --glow-b: rgba(63, 166, 107, .06);
-  --fit-bg: #FF8A3D;
+  --fit-bg: #E85D00;
   --fit-fg: #FFFFFF;
-  --fit-border: #FF8A3D;
-  --fit-glow: rgba(255, 138, 61, .30);
+  --fit-border: #E85D00;
+  --fit-glow: rgba(232, 93, 0, .30);
+  --fl-accent: #E85D00;
+  --fl-logo-fg: #FFFFFF;
+  --fl-panel: #FFFFFF;
+  --fl-text: #241B14;
+  --fl-button-radius: 12px;
 }
 
 [data-hmi-theme="vectra-9"] {
@@ -127,6 +138,11 @@
   --fit-fg: #041420;
   --fit-border: #7DD3FC;
   --fit-glow: rgba(0, 229, 255, .35);
+  --fl-accent: #00E5FF;
+  --fl-logo-fg: #070B12;
+  --fl-panel: #0E1522;
+  --fl-text: #D8E2F2;
+  --fl-button-radius: 0px;
 }
 
 [data-hmi-theme="kiber-7"] {
@@ -169,6 +185,11 @@
   --fit-fg: #FFFFFF;
   --fit-border: #2469C9;
   --fit-glow: rgba(47, 128, 237, .30);
+  --fl-accent: #2F80ED;
+  --fl-logo-fg: #FFFFFF;
+  --fl-panel: #FFFFFF;
+  --fl-text: #1F2A3A;
+  --fl-button-radius: 12px;
 }
 
 html[data-hmi-theme] .toolbar-pages { background: var(--panel-alt); }
@@ -193,6 +214,7 @@ html[data-hmi-theme] .btn.fit-primary {
   box-shadow: 0 0 0 1px var(--accent-ring), 0 2px 12px var(--fit-glow);
 }
 html[data-hmi-theme] .btn.fit-primary:hover { background: var(--fit-bg); border-color: var(--accent-hover); }
+html[data-hmi-theme="luma-1"] .btn.fit-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 html[data-hmi-theme] .settings-pop { background: var(--panel); border-color: var(--border-soft); }
 html[data-hmi-theme] .settings-clear {
   background: var(--bad-soft);
@@ -219,13 +241,11 @@ html[data-hmi-theme] .hmi-toast { background: var(--panel); border-color: var(--
 html[data-hmi-theme] .hmi-toast.ok { border-color: var(--ok-line, var(--ok)); color: var(--ok); }
 html[data-hmi-theme] .hmi-toast.bad { border-color: var(--bad-line, var(--bad)); color: var(--bad); }
 html[data-hmi-theme] .warn-banner { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
-html[data-hmi-theme] .sidebar-right,
-html[data-hmi-theme] .palette-bar { background: var(--panel-alt); }
-html[data-hmi-theme] .palette-tool,
-html[data-hmi-theme] .palette-group-head { background: var(--panel-alt); }
+html[data-hmi-theme] .sidebar-right { background: var(--panel-alt); }
+/* Как палитра «БЛОКИ» в FBD-Mini: поверхность panel, а не тонированная panel-alt. */
+html[data-hmi-theme] .palette-bar { background: var(--panel); }
+html[data-hmi-theme] .palette-tool { background: var(--panel-alt); }
 html[data-hmi-theme] .palette-item:hover { background: var(--hover); }
-html[data-hmi-theme] .palette-group-head .group-count { background: var(--input-bg); }
-html[data-hmi-theme] .std-badge,
 html[data-hmi-theme] .bench-badge {
   border-color: var(--warn-line);
   background: var(--warn-soft);
@@ -302,6 +322,9 @@ html[data-hmi-theme] .w-note.warn { border-color: var(--warn-line); background: 
 [data-hmi-theme="luma-1"] .theme-select,
 [data-hmi-theme="kiber-7"] .theme-select { color-scheme: light; }
 .theme-select:focus { outline: none; border-color: var(--accent); }
+.palette-root-select { color-scheme: dark; }
+[data-hmi-theme="luma-1"] .palette-root-select,
+[data-hmi-theme="kiber-7"] .palette-root-select { color-scheme: light; }
 
 /* Стартовое сообщение о бета-тестировании. */
 body.beta-open { overflow: hidden; }
@@ -364,11 +387,13 @@ body.beta-open { overflow: hidden; }
 }
 @media (max-width: 1180px) {
   .toolbar { padding-left: 6px; padding-right: 6px; }
-  .workspace { grid-template-columns: minmax(190px, 215px) minmax(0, 1fr) minmax(235px, 260px); }
+  /* Правый инспектор уступает холсту; левая палитра сохраняет ширину от
+     BaseFontSize, чтобы названия категорий переносились по словам. */
+  .workspace { grid-template-columns: clamp(260px, calc(var(--ui-fs-base) * 15), 420px) minmax(0, 1fr) minmax(235px, 260px); }
   .sidebar-right, .palette-bar { padding: 8px; }
 }
 @media (max-width: 1040px) {
-  .workspace { grid-template-columns: minmax(175px, 195px) minmax(0, 1fr) minmax(215px, 235px); }
+  .workspace { grid-template-columns: clamp(260px, calc(var(--ui-fs-base) * 15), 420px) minmax(0, 1fr) minmax(215px, 235px); }
   .toolbar-commands .tool-center { flex-wrap: wrap; }
   .toolbar-commands .tool-right { margin-left: auto; }
 }
