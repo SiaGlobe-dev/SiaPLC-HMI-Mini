@@ -193,7 +193,7 @@ public partial class MainWindow : ChromeWindow
             case "hmi.extra": ToggleMoreSettings(); break;
             case "hmi.help": OpenAtlasInBrowser(); break;
             case "hmi.bottom": ToggleBottomEdge(); break;
-            case "updates.check": RunSiaUpdater(); break;
+            case "updates.check": OpenSiaSetup(); break;
         }
         return null;
     }
@@ -319,7 +319,7 @@ public partial class MainWindow : ChromeWindow
         rightBar.Children.Add(_moreSettingsButton);
         _helpButton = HelpButton(Loc.T("Открыть SiaPLC-Atlas в браузере — локальный адрес этой сети (F1)"), OpenAtlasInBrowser);
         rightBar.Children.Add(_helpButton);
-        _updateButton = UpdateButton(Loc.T("Запустить SiaUpdater"), Loc.T("Обновление"), RunSiaUpdater);
+        _updateButton = UpdateButton(Loc.T("Запустить SiaSetup"), Loc.T("Обновление"), OpenSiaSetup);
         rightBar.Children.Add(_updateButton);
         _settingsButton = PanelButton("\uE713", Loc.T("Настройки"), ShowSettings, icon: true);
         rightBar.Children.Add(_settingsButton);
@@ -740,7 +740,7 @@ public partial class MainWindow : ChromeWindow
         if (_helpButton is not null) ToolTip.SetTip(_helpButton, Loc.T("Открыть SiaPLC-Atlas в браузере — локальный адрес этой сети (F1)"));
         if (_updateButton is not null)
         {
-            ToolTip.SetTip(_updateButton, Loc.T("Запустить SiaUpdater"));
+            ToolTip.SetTip(_updateButton, Loc.T("Запустить SiaSetup"));
             Avalonia.Automation.AutomationProperties.SetName(_updateButton, Loc.T("Обновление"));
         }
         if (_settingsButton is not null) ToolTip.SetTip(_settingsButton, Loc.T("Настройки"));
@@ -846,7 +846,7 @@ public partial class MainWindow : ChromeWindow
 
     /// <summary>
     /// Иконка обновления по Стандарту №1 (круг со стрелкой, viewBox 24×24,
-    /// штрих 1.75, круглые концы). Нажатие только запускает SiaUpdater рядом
+    /// штрих 1.75, круглые концы). Нажатие только открывает SiaSetup комплекта
     /// с программой: что делать с обновлением, решает человек.
     /// </summary>
     private const string UpdateIconPath = "M21 12a9 9 0 1 1-2.64-6.36L21 8 M21 3v5h-5";
@@ -885,14 +885,16 @@ public partial class MainWindow : ChromeWindow
         return button;
     }
 
-    /// <summary>Ручной запуск SiaUpdater без аргументов: он сам найдёт программу в своей папке.</summary>
-    private void RunSiaUpdater()
+    /// <summary>Открыть SiaSetup-SiaPLC.exe из родительской папки основного комплекта.</summary>
+    private void OpenSiaSetup()
     {
-        string exe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "SiaUpdater.exe"));
+        string appDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
+        string installDir = Directory.GetParent(appDir)?.FullName ?? appDir;
+        string exe = Path.Combine(installDir, "SiaSetup-SiaPLC.exe");
         if (!File.Exists(exe))
         {
-            Log("SiaUpdater: ручной запуск не выполнен — рядом с программой нет SiaUpdater.exe");
-            FooterStatus.Text = "Рядом с программой нет SiaUpdater.exe — обновление недоступно";
+            Log("SiaSetup: ручной запуск не выполнен — в папке комплекта нет SiaSetup-SiaPLC.exe");
+            FooterStatus.Text = "В папке комплекта нет SiaSetup-SiaPLC.exe — обновление недоступно";
             return;
         }
 
@@ -901,16 +903,16 @@ public partial class MainWindow : ChromeWindow
             Process.Start(new ProcessStartInfo
             {
                 FileName = exe,
-                WorkingDirectory = AppContext.BaseDirectory,
+                WorkingDirectory = installDir,
                 UseShellExecute = true
             });
-            Log("SiaUpdater: ручной запуск по кнопке «Обновление» — " + exe);
-            FooterStatus.Text = "SiaUpdater запущен";
+            Log("SiaSetup: ручной запуск по кнопке «Обновление» — " + exe);
+            FooterStatus.Text = "Открыт SiaSetup — отметьте нужные обновления в его окне";
         }
         catch (Exception ex)
         {
-            Log("SiaUpdater: ручной запуск не удался — " + ex.GetType().Name + ": " + ex.Message);
-            FooterStatus.Text = "Не удалось запустить SiaUpdater";
+            Log("SiaSetup: ручной запуск не удался — " + ex.GetType().Name + ": " + ex.Message);
+            FooterStatus.Text = "Не удалось открыть SiaSetup";
         }
     }
 

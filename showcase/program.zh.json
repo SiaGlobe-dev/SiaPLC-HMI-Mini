@@ -97,5 +97,7 @@
       "preview": "preview-kiber-7.webp",
       "screen": "screen-kiber-7.png"
     }
-  ]
+  ],
+  "repo": "https://github.com/SiaGlobe-dev/SiaPLC-HMI-Mini",
+  "releases_url": "https://github.com/SiaGlobe-dev/SiaPLC-HMI-Mini/releases"
 }
