@@ -13,6 +13,8 @@ using SiaPLC.FbdMini;
 using SiaPLC.FbdMini.Controls;
 using SiaPLC.FbdMini.Services;
 using SiaPLC.FbdMini.Views;
+using SiaGlobe.UI.Kit.Updates;
+using SiaGlobe.UI.Kit.Windows;
 
 namespace SiaPLC.HmiMini;
 
@@ -885,34 +887,15 @@ public partial class MainWindow : ChromeWindow
         return button;
     }
 
-    /// <summary>Открыть SiaSetup-SiaPLC.exe из родительской папки основного комплекта.</summary>
+    /// <summary>Открыть именной SiaSetup Core-SiaPLC-Applications; без него показать отдельное предупреждение Kit.</summary>
     private void OpenSiaSetup()
     {
-        string appDir = AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar);
-        string installDir = Directory.GetParent(appDir)?.FullName ?? appDir;
-        string exe = Path.Combine(installDir, "SiaSetup-SiaPLC.exe");
-        if (!File.Exists(exe))
+        SiaSetupLaunchResult launch = SiaSetupLauncher.TryLaunch(
+            AppContext.BaseDirectory, "SiaSetup-Core-SiaPLC-Applications.exe", message => Log("SiaSetup: " + message));
+        if (!launch.Started)
         {
-            Log("SiaSetup: ручной запуск не выполнен — в папке комплекта нет SiaSetup-SiaPLC.exe");
-            FooterStatus.Text = "В папке комплекта нет SiaSetup-SiaPLC.exe — обновление недоступно";
+            _ = SiaUpdateNoticeWindow.ShowAsync(this, Runtime, launch);
             return;
-        }
-
-        try
-        {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = exe,
-                WorkingDirectory = installDir,
-                UseShellExecute = true
-            });
-            Log("SiaSetup: ручной запуск по кнопке «Обновление» — " + exe);
-            FooterStatus.Text = "Открыт SiaSetup — отметьте нужные обновления в его окне";
-        }
-        catch (Exception ex)
-        {
-            Log("SiaSetup: ручной запуск не удался — " + ex.GetType().Name + ": " + ex.Message);
-            FooterStatus.Text = "Не удалось открыть SiaSetup";
         }
     }
 
