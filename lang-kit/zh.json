@@ -55,7 +55,7 @@
     "network.hidden": "地址已隐藏",
     "status.snapshot_fmt": "{0} 个方块 · {1} 个组件 · 快照 {2}",
     "status.updater_started": "已打开 SiaSetup：正在检查 SiaPLC-Atlas 更新…",
-    "status.updater_missing": "程序旁未找到 SiaSetup-SiaPLC.exe。",
+    "status.updater_missing": "程序旁未找到 SiaSetup.exe。",
     "status.updater_failed": "无法打开 SiaSetup：{0}",
     "action.save": "保存",
     "action.save_as": "另存为",

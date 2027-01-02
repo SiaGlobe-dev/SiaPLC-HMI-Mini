@@ -55,7 +55,7 @@
     "network.hidden": "адрес скрыт",
     "status.snapshot_fmt": "{0} блоков · {1} виджетов · снимок {2}",
     "status.updater_started": "SiaSetup открыт: проверяю обновления SiaPLC-Atlas…",
-    "status.updater_missing": "SiaSetup-SiaPLC.exe не найден рядом с программой.",
+    "status.updater_missing": "SiaSetup.exe не найден рядом с программой.",
     "status.updater_failed": "Не удалось открыть SiaSetup: {0}",
     "action.save": "Сохранить",
     "action.save_as": "Сохранить как",
